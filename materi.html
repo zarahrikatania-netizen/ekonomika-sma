@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modul Pembelajaran Interaktif Ekonomi SMA — EKONOMIKA</title>
+  <meta name="description"
+    content="Modul Pembelajaran Mandiri Ekonomi SMA Kurikulum Merdeka Fase E & F dengan layout 2 kolom, kalkulator ekonomi, grafik canvas interaktif, circular flow, simulator makro, video player, dan QR code ganda.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/materi.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+  <!-- ================= Header & Navigasi ================= -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo" aria-label="Beranda EKONOMIKA">
+        <div class="brand-icon">E</div>
+        <div class="brand-text">
+          <span>EKONOMIKA</span>
+          <span>Ekonomi SMA</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html" class="nav-link">Beranda</a></li>
+          <li><a href="index.html#roadmap" class="nav-link">Peta Belajar</a></li>
+          <li><a href="index.html#progres" class="nav-link">Progres Saya</a></li>
+          <li><a href="materi.html" class="nav-link active">Modul Materi</a></li>
+          <li><a href="kuis.html" class="nav-link">Uji Pemahaman</a></li>
+          <li><a href="index.html#tim" class="nav-link">Profil Tim</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-cta">
+        <a href="kuis.html" class="btn btn-secondary btn-sm">Mulai Kuis</a>
+      </div>
+
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Buka navigasi menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ================= FITUR LINTAS BAB 1: EMBEDDED VIDEO PLAYER ================= -->
+    <section class="video-module-section" id="modul-video">
+      <div
+        style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.25rem;">
+        <div>
+          <span class="section-badge">Media Multimedia Edukatif</span>
+          <h2 style="font-size: 1.4rem; margin: 0.25rem 0;">Pojok Video Pembelajaran Tersemat (Bab 1 s.d. Bab 6)</h2>
+        </div>
+        <a id="top-video-btn-external" href="#" target="_blank" rel="noopener noreferrer" class="btn-open-video-tab">
+          ↗ Buka Video di Tab Baru
+        </a>
+      </div>
+
+      <div class="video-responsive-16-9" id="top-video-player-frame">
+        <!-- Rendered dynamically by initTopInteractiveVideoPlayer() -->
+      </div>
+
+      <div class="video-playlist-tabs">
+        <button class="video-tab-btn active" data-video-id="bab-1">Bab 1: Biaya Peluang</button>
+        <button class="video-tab-btn" data-video-id="bab-2">Bab 2: Circular Flow</button>
+        <button class="video-tab-btn" data-video-id="bab-3">Bab 3: Keseimbangan Pasar</button>
+        <button class="video-tab-btn" data-video-id="bab-4">Bab 4: Hilirisasi Nikel</button>
+        <button class="video-tab-btn" data-video-id="bab-5">Bab 5: Pasar 4 Sektor</button>
+        <button class="video-tab-btn" data-video-id="bab-6">Bab 6: Ruang Kendali</button>
+      </div>
+
+      <div
+        style="background:var(--bg-alt); border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:1rem 1.25rem; margin-top:1rem;">
+        <div
+          style="font-size:0.8rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:0.25rem;">
+          📝 Ringkasan Video & Panduan Belajar:
+        </div>
+        <p id="top-video-desc-text" style="font-size:0.9rem; color:#334155; margin-bottom:0; line-height:1.6;">
+          Pilih salah satu tab bab di atas untuk memutar video pembelajaran interaktif.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= FITUR LINTAS BAB 2: QR CODE GANDA (GENERATOR & SCANNER) ================= -->
+    <section class="qr-card-widget" id="modul-qr">
+      <div class="qr-grid-box">
+        <div class="qr-canvas-holder">
+          <canvas id="qr-code-canvas" width="180" height="180"></canvas>
+          <span style="font-size:0.75rem; color:var(--text-muted); margin-top:0.5rem; text-align:center;">
+            Pindai via Kamera Smartphone Teman
+          </span>
+          <button id="btn-download-qr" class="btn btn-outline btn-sm" style="margin-top:0.75rem; width:100%;">
+            ⬇ Unduh QR Code (PNG)
+          </button>
+        </div>
+
+        <div>
+          <span class="section-badge">Akses Cepat & Kolaborasi</span>
+          <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">QR Code Ganda (Bagikan & Pindai Cepat)</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">
+            Gunakan QR Code generator native untuk berbagi tautan materi ke perangkat teman sekelas, atau gunakan
+            pemindai instan tanpa dependensi kamera eksternal.
+          </p>
+
+          <div class="form-group">
+            <label class="form-label">Tautan Materi yang Dibagikan:</label>
+            <input type="text" id="qr-share-url" class="form-control" style="font-size:0.85rem;" readonly>
+          </div>
+
+          <div style="margin-top:1.25rem; padding-top:1rem; border-top:1px dashed var(--border-color);">
+            <label class="form-label">Simulasi Pemindai / Lompat Cepat ke Bab:</label>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.75rem;">
+              <button class="btn btn-outline btn-sm btn-qr-preset" data-target-bab="bab-1">Bab 1: Biaya Peluang</button>
+              <button class="btn btn-outline btn-sm btn-qr-preset" data-target-bab="bab-2">Bab 2: Circular Flow</button>
+              <button class="btn btn-outline btn-sm btn-qr-preset" data-target-bab="bab-3">Bab 3: Keseimbangan</button>
+              <button class="btn btn-outline btn-sm btn-qr-preset" data-target-bab="bab-4">Bab 4: Hilirisasi
+                PDB</button>
+              <button class="btn btn-outline btn-sm btn-qr-preset" data-target-bab="bab-5">Bab 5: Pasar 4
+                Sektor</button>
+              <button class="btn btn-outline btn-sm btn-qr-preset" data-target-bab="bab-6">Bab 6: Ruang Kendali</button>
+            </div>
+
+            <div style="display:flex; gap:0.5rem;">
+              <input type="text" id="qr-scan-input" class="form-control" placeholder="Ketik id bab, contoh: bab-3">
+              <button id="btn-process-scan" class="btn btn-primary btn-sm">Buka Bab</button>
+            </div>
+            <div id="qr-scan-feedback" style="margin-top:0.5rem;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LAYOUT DUA KOLOM: SIDEBAR & KONTEN ================= -->
+    <div class="materi-layout">
+      <!-- ================= KOLOM KIRI: SIDEBAR NAVIGASI BAB ================= -->
+      <aside class="materi-sidebar">
+        <div class="sidebar-title">
+          <span>Navigasi Bab</span>
+          <span style="font-size: 0.8rem; color: var(--text-muted);">6 Modul Utama</span>
+        </div>
+
+        <!-- Filter Tab -->
+        <div class="fase-filter-buttons">
+          <button class="filter-btn active" data-filter="all">Semua</button>
+          <button class="filter-btn" data-filter="E">Fase E (Mikro)</button>
+          <button class="filter-btn" data-filter="F">Fase F (Makro)</button>
+        </div>
+
+        <ul class="chapter-nav-list" id="chapter-nav-list">
+          <!-- Fase E (Mikroekonomi) -->
+          <li class="chapter-nav-item active" data-chapter="bab-1" data-fase="E">
+            <a href="#bab-1">
+              <span>Bab 1: Masalah Ekonomi & Biaya Peluang</span>
+              <span class="nav-check-badge">○</span>
+            </a>
+          </li>
+          <li class="chapter-nav-item" data-chapter="bab-2" data-fase="E">
+            <a href="#bab-2">
+              <span>Bab 2: Pelaku & Arus Melingkar (Circular Flow)</span>
+              <span class="nav-check-badge">○</span>
+            </a>
+          </li>
+          <li class="chapter-nav-item" data-chapter="bab-3" data-fase="E">
+            <a href="#bab-3">
+              <span>Bab 3: Permintaan, Penawaran & Keseimbangan</span>
+              <span class="nav-check-badge">○</span>
+            </a>
+          </li>
+
+          <!-- Fase F (Makroekonomi) -->
+          <li class="chapter-nav-item" data-chapter="bab-4" data-fase="F">
+            <a href="#bab-4">
+              <span>Bab 4: Pendapatan Nasional & Hilirisasi</span>
+              <span class="nav-check-badge">○</span>
+            </a>
+          </li>
+          <li class="chapter-nav-item" data-chapter="bab-5" data-fase="F">
+            <a href="#bab-5">
+              <span>Bab 5: Perekonomian Terbuka 4 Sektor</span>
+              <span class="nav-check-badge">○</span>
+            </a>
+          </li>
+          <li class="chapter-nav-item" data-chapter="bab-6" data-fase="F">
+            <a href="#bab-6">
+              <span>Bab 6: Ruang Kendali Moneter & Fiskal</span>
+              <span class="nav-check-badge">○</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="sidebar-addon-card">
+          <a href="#modul-video" class="btn btn-outline btn-sm sidebar-addon-btn">
+            🎬 Pemutar Video Edukasi
+          </a>
+          <a href="#modul-qr" class="btn btn-outline btn-sm sidebar-addon-btn">
+            📱 Generator & Scanner QR
+          </a>
+          <a href="kuis.html" class="btn btn-secondary btn-sm sidebar-addon-btn">
+            🎯 Uji Pemahaman Kuis
+          </a>
+        </div>
+      </aside>
+
+      <!-- ================= KOLOM KANAN: AREA KONTEN INTERAKTIF ================= -->
+      <div class="materi-main">
+
+        <!-- ================= BAB 1 ================= -->
+        <article class="chapter-article" id="bab-1" data-fase="E">
+          <div class="chapter-header">
+            <div>
+              <div class="chapter-badge-wrap">
+                <span class="chapter-badge" style="background:#e0f2fe; color:#0369a1;">Fase E • Kelas X</span>
+                <span class="chapter-badge" style="background:#fef3c7; color:#b45309;">Ekonomi Mikro</span>
+              </div>
+              <h2>Bab 1: Masalah Ekonomi, Kelangkaan & Biaya Peluang</h2>
+            </div>
+          </div>
+
+          <div class="chapter-content">
+            <p>
+              Inti masalah ekonomi adalah terjadinya <strong>kelangkaan (scarcity)</strong>: kondisi di mana keinginan
+              dan kebutuhan manusia tidak terbatas, sedangkan sumber daya pemuas kebutuhan berjumlah terbatas.
+            </p>
+
+            <h3>4 Pilar Sumber Daya Ekonomi (Faktor Produksi)</h3>
+            <div class="table-responsive">
+              <table class="concept-table">
+                <thead>
+                  <tr>
+                    <th>Faktor Produksi</th>
+                    <th>Definisi & Karakteristik</th>
+                    <th>Balas Jasa Diterima</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. Sumber Daya Alam (SDA / Tanah)</strong></td>
+                    <td>Segala kekayaan dari alam: lahan pertanian, air, mineral, tambang, dan hutan.</td>
+                    <td><strong>Sewa (Rent / r)</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Sumber Daya Manusia (Tenaga Kerja)</strong></td>
+                    <td>Kekuatan fisik dan keterampilan pikiran manusia (terdidik, terlatih, tidak terdidik).</td>
+                    <td><strong>Upah/Gaji (Wages / w)</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. Sumber Daya Modal (Capital)</strong></td>
+                    <td>Peralatan, mesin pabrik, gedung, dan teknologi yang memperlancar proses produksi.</td>
+                    <td><strong>Bunga Modal (Interest / i)</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>4. Kewirausahaan (Skill / Inovasi)</strong></td>
+                    <td>Keahlian mengorganisasi ketiga faktor lain untuk menghasilkan keuntungan inovatif.</td>
+                    <td><strong>Laba Usaha (Profit / p)</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Fitur Interaktif 1: Simulasi Hitung Biaya Peluang Pasca-SMA -->
+            <div class="interactive-widget">
+              <div class="widget-header">
+                <span class="widget-title">🎯 Simulasi Interaktif: Biaya Peluang Pasca-Lulus SMA</span>
+                <span class="widget-tag">Simulasi Keputusan</span>
+              </div>
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">
+                Bayangkan Anda baru lulus SMA dan dihadapkan pada 3 tawaran riil. Pilih salah satu keputusan yang akan
+                Anda ambil:
+              </p>
+
+              <div style="display:flex; flex-direction:column; gap:0.6rem; margin-bottom:1rem;">
+                <label style="display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; cursor:pointer;">
+                  <input type="radio" name="opp-choice" value="kuliah" checked>
+                  <strong>Pilihan A:</strong> Melanjutkan Kuliah di PTN Jurusan Pendidikan Ekonomi (Investasi
+                  Pendidikan)
+                </label>
+                <label style="display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; cursor:pointer;">
+                  <input type="radio" name="opp-choice" value="kerja">
+                  <strong>Pilihan B:</strong> Bekerja sebagai Staf Manufaktur dengan Gaji Tetap Rp3.800.000 / bulan
+                </label>
+                <label style="display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; cursor:pointer;">
+                  <input type="radio" name="opp-choice" value="usaha">
+                  <strong>Pilihan C:</strong> Membuka Usaha Kedai Kopi dengan Proyeksi Laba Rp4.500.000 / bulan
+                </label>
+              </div>
+
+              <button id="btn-calc-opp" class="btn btn-primary btn-sm">Hitung Biaya Peluang Keputusan Ini</button>
+
+              <div id="opp-cost-result" style="margin-top: 1rem;">
+                <!-- Result injected by JS -->
+              </div>
+            </div>
+
+            <!-- Fitur Interaktif 2: Kalkulator Anggaran Pribadi 50/30/20 -->
+            <div class="interactive-widget">
+              <div class="widget-header">
+                <span class="widget-title">💰 Kalkulator Anggaran Finansial Pribadi (Metode 50/30/20)</span>
+                <span class="widget-tag">Alat Finansial</span>
+              </div>
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+                Kelola uang saku atau penghasilan bulanan Anda berdasarkan aturan standar literasi finansial:
+                <strong>50% Kebutuhan</strong> (Needs), <strong>30% Keinginan</strong> (Wants), dan <strong>20%
+                  Tabungan/Investasi</strong> (Savings).
+              </p>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Penghasilan / Uang Saku Bulanan (Rp):</label>
+                  <input type="number" id="budget-income" class="form-control" value="2500000" step="50000">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Kebutuhan Pokok (Rp):</label>
+                  <input type="number" id="budget-needs" class="form-control" value="1250000" step="50000">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Keinginan / Hiburan (Rp):</label>
+                  <input type="number" id="budget-wants" class="form-control" value="750000" step="50000">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Tabungan / Investasi (Rp):</label>
+                  <input type="number" id="budget-savings" class="form-control" value="500000" step="50000">
+                </div>
+              </div>
+
+              <div class="budget-meter-wrap">
+                <div class="budget-stacked-bar">
+                  <div id="bar-needs" class="bar-needs" style="width: 50%;"></div>
+                  <div id="bar-wants" class="bar-wants" style="width: 30%;"></div>
+                  <div id="bar-savings" class="bar-savings" style="width: 20%;"></div>
+                </div>
+
+                <div class="budget-legend">
+                  <span><span class="legend-dot" style="background:#3b82f6;"></span> Kebutuhan: <strong
+                      id="lbl-p-needs">50%</strong></span>
+                  <span><span class="legend-dot" style="background:#f59e0b;"></span> Keinginan: <strong
+                      id="lbl-p-wants">30%</strong></span>
+                  <span><span class="legend-dot" style="background:#10b981;"></span> Tabungan: <strong
+                      id="lbl-p-savings">20%</strong></span>
+                </div>
+              </div>
+
+              <div id="budget-alert-box" class="budget-alert safe">
+                ✅ <strong>Anggaran Sangat Sehat!</strong> Alokasi pengeluaran Anda tepat seimbang dengan prinsip
+                50/30/20.
+              </div>
+            </div>
+
+            <!-- Pemutar Video Tersemat Bab 1 -->
+            <div class="chapter-video-section" id="video-box-bab-1"></div>
+          </div>
+
+          <div class="chapter-footer">
+            <button class="btn-complete" data-chapter="bab-1">
+              <span>○</span> Tandai Telah Selesai Dibaca
+            </button>
+            <a href="kuis.html" class="btn btn-primary btn-sm">Uji Pemahaman Bab 1 →</a>
+          </div>
+        </article>
+
+        <!-- ================= BAB 2 ================= -->
+        <article class="chapter-article" id="bab-2" data-fase="E">
+          <div class="chapter-header">
+            <div>
+              <div class="chapter-badge-wrap">
+                <span class="chapter-badge" style="background:#e0f2fe; color:#0369a1;">Fase E • Kelas X</span>
+                <span class="chapter-badge" style="background:#e0e7ff; color:#3730a3;">Ekonomi Mikro</span>
+              </div>
+              <h2>Bab 2: Pelaku Ekonomi & Arus Melingkar (Circular Flow)</h2>
+            </div>
+          </div>
+
+          <div class="chapter-content">
+            <p>
+              Perekonomian dua sektor didasarkan pada interaksi timbal balik antara <strong>Rumah Tangga Konsumen
+                (RTK)</strong> dan <strong>Rumah Tangga Produsen (RTP)</strong>. Modernitas kini juga mendorong
+              transformasi dari model linier <em>take-make-waste</em> menuju <strong>Circular Economy</strong> (ekonomi
+              sirkular).
+            </p>
+
+            <!-- Fitur Interaktif: Diagram Alur Melingkar Interaktif yang Dapat Diklik -->
+            <div class="interactive-widget">
+              <div class="widget-header">
+                <span class="widget-title">🔄 Diagram Alur Melingkar Interaktif (Circular Flow 2 Sektor & Circular
+                  Economy)</span>
+                <span class="widget-tag">Klik Elemen</span>
+              </div>
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+                Klik salah satu entitas atau panah arus di bawah ini untuk menampilkan penjelasan mendalam dan contoh
+                penerapannya:
+              </p>
+
+              <div class="circular-diagram-container">
+                <div class="cf-nodes-grid">
+                  <!-- Entitas RTK -->
+                  <div class="cf-entity-card" data-cf-target="rtk">
+                    <div class="cf-entity-icon">👨‍👩‍👧‍👦</div>
+                    <div style="font-weight: 700; font-size: 1rem;">Rumah Tangga Konsumen (RTK)</div>
+                    <div style="font-size: 0.75rem; opacity: 0.85;">Pemilik Faktor Produksi</div>
+                  </div>
+
+                  <!-- Kolom Panah Aliran -->
+                  <div class="cf-flows-column">
+                    <div class="cf-flow-pill" data-cf-target="flow-input">
+                      <span>➔ Arus Faktor Produksi (Pasar Input)</span>
+                    </div>
+                    <div class="cf-flow-pill money-flow" data-cf-target="flow-money-input">
+                      <span>💱 Balas Jasa Pendapatan: Sewa, Upah, Bunga, Laba ➔</span>
+                    </div>
+                    <div class="cf-flow-pill" data-cf-target="flow-output">
+                      <span>➔ Arus Barang & Jasa Jadi (Pasar Output)</span>
+                    </div>
+                    <div class="cf-flow-pill money-flow" data-cf-target="flow-money-output">
+                      <span>💳 Arus Pengeluaran Konsumsi (Uang Belanja) ➔</span>
+                    </div>
+                    <div class="cf-flow-pill" data-cf-target="circular-economy"
+                      style="border-color:#10b981; color:#047857; background:#ecfdf5;">
+                      <span>♻️ Transisi Circular Economy (3R & Daur Ulang)</span>
+                    </div>
+                  </div>
+
+                  <!-- Entitas RTP -->
+                  <div class="cf-entity-card producer" data-cf-target="rtp">
+                    <div class="cf-entity-icon">🏭</div>
+                    <div style="font-weight: 700; font-size: 1rem;">Rumah Tangga Produsen (RTP)</div>
+                    <div style="font-size: 0.75rem; opacity: 0.85;">Pencipta Barang & Jasa</div>
+                  </div>
+                </div>
+
+                <!-- Detail Pop-up Box -->
+                <div id="cf-detail-box" class="cf-detail-modal">
+                  <h4 style="color: var(--primary); font-size: 1.05rem; margin-bottom: 0.25rem;">Pilih Elemen Diagram
+                  </h4>
+                  <p style="font-size: 0.85rem; color: #475569; margin-bottom: 0;">
+                    Silakan klik salah satu kotak entitas atau tombol arus di atas untuk melihat uraian alur uang, alur
+                    barang, dan keterkaitannya dengan circular economy modern.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pemutar Video Tersemat Bab 2 -->
+            <div class="chapter-video-section" id="video-box-bab-2"></div>
+          </div>
+
+          <div class="chapter-footer">
+            <button class="btn-complete" data-chapter="bab-2">
+              <span>○</span> Tandai Telah Selesai Dibaca
+            </button>
+            <a href="kuis.html" class="btn btn-primary btn-sm">Uji Pemahaman Bab 2 →</a>
+          </div>
+        </article>
+
+        <!-- ================= BAB 3 ================= -->
+        <article class="chapter-article" id="bab-3" data-fase="E">
+          <div class="chapter-header">
+            <div>
+              <div class="chapter-badge-wrap">
+                <span class="chapter-badge" style="background:#e0f2fe; color:#0369a1;">Fase E • Kelas X</span>
+                <span class="chapter-badge" style="background:#e0e7ff; color:#3730a3;">Ekonomi Mikro</span>
+              </div>
+              <h2>Bab 3: Permintaan, Penawaran & Keseimbangan Pasar</h2>
+            </div>
+          </div>
+
+          <div class="chapter-content">
+            <p>
+              Interaksi permintaan pembeli dan penawaran penjual di pasar membentuk harga keseimbangan (<em>equilibrium
+                price</em>).
+            </p>
+
+            <div class="concept-box">
+              <div class="concept-box-title">⚖️ Intervensi Pemerintah: Ceiling & Floor Price serta QRIS</div>
+              <p>
+                <strong>Ceiling Price (Harga Eceran Tertinggi / HET):</strong> Ditetapkan di bawah harga pasar untuk
+                melindungi konsumen (misal HET minyak goreng/obat). Menimbulkan potensi kelangkaan (shortage).<br>
+                <strong>Floor Price (Harga Dasar Minimum):</strong> Ditetapkan di atas harga pasar untuk melindungi
+                produsen/petani (misal harga pembelian gabah). Menimbulkan potensi kelebihan pasokan (surplus).<br>
+                <strong>QRIS (Quick Response Code Indonesian Standard):</strong> Standarisasi pembayaran digital Bank
+                Indonesia yang memangkas biaya transaksi di titik temu pasar fisik maupun daring.
+              </p>
+            </div>
+
+            <!-- Fitur Interaktif: Kalkulator Titik Keseimbangan & Grafik Koordinat Canvas -->
+            <div class="interactive-widget">
+              <div class="widget-header">
+                <span class="widget-title">📈 Kalkulator Titik Keseimbangan ($P_e, Q_e$) & Grafik Koordinat
+                  Canvas</span>
+                <span class="widget-tag">Grafik Interaktif</span>
+              </div>
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+                Ubah parameter fungsi permintaan ($Q_d = a - bP$) dan penawaran ($Q_s = c + dP$) untuk melihat
+                pergeseran titik ekuilibrium dan kurva secara seketika:
+              </p>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Permintaan: Konstanta $a$ ($Q_d = a - bP$)</label>
+                  <input type="number" id="eq-a" class="form-control" value="120" step="5">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Permintaan: Koefisien $b$</label>
+                  <input type="number" id="eq-b" class="form-control" value="2" step="0.5">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Penawaran: Konstanta $c$ ($Q_s = c + dP$)</label>
+                  <input type="number" id="eq-c" class="form-control" value="20" step="5">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Penawaran: Koefisien $d$</label>
+                  <input type="number" id="eq-d" class="form-control" value="3" step="0.5">
+                </div>
+              </div>
+
+              <button id="btn-calc-eq" class="btn btn-primary btn-sm">Perbarui Titik Ekuilibrium & Kurva</button>
+
+              <div class="canvas-wrapper">
+                <canvas id="equilibrium-canvas" class="chart-canvas" width="540" height="280"></canvas>
+                <div class="chart-legend-box">
+                  <span style="color: #ef4444;">━━ Kurva Permintaan (D)</span>
+                  <span style="color: #2563eb;">━━ Kurva Penawaran (S)</span>
+                  <span style="color: #059669;">● Titik Keseimbangan Pasar (E)</span>
+                </div>
+              </div>
+
+              <div
+                style="background:#ffffff; border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:1rem; margin-top:1rem;">
+                <div
+                  style="display:flex; justify-content:space-around; flex-wrap:wrap; gap:1rem; margin-bottom:0.75rem; border-bottom:1px solid var(--border-color); padding-bottom:0.75rem;">
+                  <div>
+                    <span style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase;">Harga
+                      Keseimbangan ($P_e$)</span>
+                    <div id="res-pe" style="font-size:1.35rem; font-weight:800; color:var(--primary);">Rp20</div>
+                  </div>
+                  <div>
+                    <span style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase;">Kuantitas
+                      Keseimbangan ($Q_e$)</span>
+                    <div id="res-qe" style="font-size:1.35rem; font-weight:800; color:var(--secondary);">80 Unit</div>
+                  </div>
+                </div>
+                <div id="eq-analysis-desc" style="font-size:0.85rem; color:#334155; line-height:1.6;">
+                  <!-- Injected by JS -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Pemutar Video Tersemat Bab 3 -->
+            <div class="chapter-video-section" id="video-box-bab-3"></div>
+          </div>
+
+          <div class="chapter-footer">
+            <button class="btn-complete" data-chapter="bab-3">
+              <span>○</span> Tandai Telah Selesai Dibaca
+            </button>
+            <a href="kuis.html" class="btn btn-primary btn-sm">Uji Pemahaman Bab 3 →</a>
+          </div>
+        </article>
+
+        <!-- ================= BAB 4 ================= -->
+        <article class="chapter-article" id="bab-4" data-fase="F">
+          <div class="chapter-header">
+            <div>
+              <div class="chapter-badge-wrap">
+                <span class="chapter-badge" style="background:#dcfce7; color:#15803d;">Fase F • Kelas XI</span>
+                <span class="chapter-badge" style="background:#dbeafe; color:#1e40af;">Ekonomi Makro</span>
+              </div>
+              <h2>Bab 4: Pendapatan Nasional, Pertumbuhan & Hilirisasi</h2>
+            </div>
+          </div>
+
+          <div class="chapter-content">
+            <p>
+              Pendapatan nasional mengukur output agregat suatu bangsa. Jalur agregat dihitung dari Produk Domestik
+              Bruto (PDB/GDP) hingga Disposable Income (DI) yang siap dibelanjakan:
+            </p>
+
+            <div class="concept-box">
+              <div class="concept-box-title">📐 Hierarki Rumus Agregat Pendapatan Nasional</div>
+              <p>
+                1. <strong>GNP (PNB)</strong> = GDP ± Pendapatan Netto Luar Negeri<br>
+                2. <strong>NNP</strong> = GNP - Penyusutan Modal (Depresiasi)<br>
+                3. <strong>NNI</strong> = NNP - Pajak Tidak Langsung + Subsidi<br>
+                4. <strong>Personal Income (PI)</strong> = NNI - (Laba Ditahan + Iuran Jamsos/Asuransi) + Transfer
+                Payment<br>
+                5. <strong>Disposable Income (DI)</strong> = PI - Pajak Langsung (PPh Pribadi)
+              </p>
+            </div>
+
+            <h3>Studi Kasus Hilirisasi Nikel & Pertumbuhan PDB Indonesia</h3>
+            <p>
+              Kebijakan hilirisasi nikel (larangan ekspor bijih mentah sejak 2020) mewajibkan pemurnian di dalam negeri
+              melalui smelter. Dampaknya: nilai ekspor turunan nikel melesat dari ~USD 3 Miliar (bijih mentah) menjadi
+              lebih dari USD 30 Miliar (feronikel & bahan baterai), mendongkrak komponen Ekspor ($X$) dan Investasi
+              ($I$) dalam PDB nasional. Namun, tantangan distribusi pendapatan (Koefisien Gini) dan perlindungan
+              lingkungan tetap memerlukan pengawasan ketat.
+            </p>
+
+            <!-- Fitur Interaktif: Kalkulator Pendapatan Nasional & HTML5 Canvas Pie Chart Murni -->
+            <div class="interactive-widget">
+              <div class="widget-header">
+                <span class="widget-title">📊 Kalkulator Komponen Pendapatan Nasional ($Y = C + I + G + [X - M]$)</span>
+                <span class="widget-tag">Donut Pie Chart</span>
+              </div>
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+                Masukkan estimasi nilai komponen pengeluaran agregat (dalam Triliun Rupiah) untuk melihat kontribusi
+                persentase terhadap PDB melalui pie chart canvas murni:
+              </p>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Konsumsi Rumah Tangga (C):</label>
+                  <input type="number" id="gdp-c" class="form-control" value="11000" step="500">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Investasi Domestik/PMTB (I):</label>
+                  <input type="number" id="gdp-i" class="form-control" value="6200" step="200">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Belanja Pemerintah (G):</label>
+                  <input type="number" id="gdp-g" class="form-control" value="2100" step="100">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Ekspor Barang/Jasa (X):</label>
+                  <input type="number" id="gdp-x" class="form-control" value="4800" step="200">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Impor Barang/Jasa (M):</label>
+                  <input type="number" id="gdp-m" class="form-control" value="4300" step="200">
+                </div>
+              </div>
+
+              <button id="btn-calc-gdp" class="btn btn-primary btn-sm">Kalkulasi PDB & Perbarui Pie Chart</button>
+
+              <div class="canvas-wrapper">
+                <canvas id="gdp-pie-canvas" class="chart-canvas" width="400" height="260"></canvas>
+                <div class="chart-legend-box">
+                  <span><span class="legend-dot" style="background:#3b82f6;"></span> Konsumsi (C)</span>
+                  <span><span class="legend-dot" style="background:#10b981;"></span> Investasi (I)</span>
+                  <span><span class="legend-dot" style="background:#f59e0b;"></span> Pengeluaran Pemerintah (G)</span>
+                  <span><span class="legend-dot" style="background:#8b5cf6;"></span> Ekspor Bersih (NX)</span>
+                </div>
+              </div>
+
+              <div
+                style="background:#ffffff; border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:1rem; margin-top:1rem; display:flex; justify-content:space-around; flex-wrap:wrap; gap:1rem;">
+                <div>
+                  <span style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase;">Total PDB / GDP
+                    (Y)</span>
+                  <div id="res-gdp-total" style="font-size:1.35rem; font-weight:800; color:var(--primary);">Rp19.800
+                    Triliun</div>
+                </div>
+                <div>
+                  <span style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase;">Net Export (X -
+                    M)</span>
+                  <div id="res-gdp-nx" style="font-size:1.15rem; font-weight:700; color:var(--secondary);">Rp500 Triliun
+                    (Surplus)</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pemutar Video Tersemat Bab 4 -->
+            <div class="chapter-video-section" id="video-box-bab-4"></div>
+          </div>
+
+          <div class="chapter-footer">
+            <button class="btn-complete" data-chapter="bab-4">
+              <span>○</span> Tandai Telah Selesai Dibaca
+            </button>
+            <a href="kuis.html" class="btn btn-primary btn-sm">Uji Pemahaman Bab 4 →</a>
+          </div>
+        </article>
+
+        <!-- ================= BAB 5 ================= -->
+        <article class="chapter-article" id="bab-5" data-fase="F">
+          <div class="chapter-header">
+            <div>
+              <div class="chapter-badge-wrap">
+                <span class="chapter-badge" style="background:#dcfce7; color:#15803d;">Fase F • Kelas XI</span>
+                <span class="chapter-badge" style="background:#dbeafe; color:#1e40af;">Ekonomi Makro</span>
+              </div>
+              <h2>Bab 5: Perekonomian Terbuka 4 Sektor</h2>
+            </div>
+          </div>
+
+          <div class="chapter-content">
+            <p>
+              Dalam perekonomian terbuka, dua pelaku tambahan hadir memperkuat struktur ekonomi nasional: <strong>Rumah
+                Tangga Negara (RTN / Pemerintah)</strong> dan <strong>Masyarakat Luar Negeri (RTLN)</strong>.
+            </p>
+
+            <h3>Tabel Perbandingan 4 Pelaku Ekonomi & Balas Jasanya</h3>
+            <div class="table-responsive">
+              <table class="concept-table">
+                <thead>
+                  <tr>
+                    <th>Pelaku Ekonomi</th>
+                    <th>Peran Pokok</th>
+                    <th>Penerimaan / Balas Jasa</th>
+                    <th>Pengeluaran Utama</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>RTK (Konsumen)</strong></td>
+                    <td>Menyediakan faktor produksi & konsumsi</td>
+                    <td>Sewa, upah, bunga modal, laba</td>
+                    <td>Belanja barang dan pajak pribadi</td>
+                  </tr>
+                  <tr>
+                    <td><strong>RTP (Produsen)</strong></td>
+                    <td>Memproduksi barang/jasa & menyerap tenaga kerja</td>
+                    <td>Penerimaan hasil penjualan (Revenue)</td>
+                    <td>Biaya produksi, upah buruh, pajak badan</td>
+                  </tr>
+                  <tr>
+                    <td><strong>RTN (Pemerintah)</strong></td>
+                    <td>Regulator, stabilitas moneter, penyedia layanan publik</td>
+                    <td>Pajak langsung, pajak tak langsung, PNBP</td>
+                    <td>Gaji ASN, subsidi energi, infrastruktur</td>
+                  </tr>
+                  <tr>
+                    <td><strong>RTLN (Luar Negeri)</strong></td>
+                    <td>Mitra ekspor-impor dan transfer teknologi modal</td>
+                    <td>Devisa impor barang ke Indonesia</td>
+                    <td>Devisa pembelian ekspor Indonesia</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Fitur Interaktif: Studi Kasus Domino Gejolak Harga Impor Global ke UMKM -->
+            <div class="interactive-widget">
+              <div class="widget-header">
+                <span class="widget-title">⚡ Studi Kasus Terintegrasi: Efek Domino Harga Global ke UMKM</span>
+                <span class="widget-tag">Simulasi Transmisi</span>
+              </div>
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+                Geser slider kenaikan harga minyak mentah dan gandum dunia untuk melihat rantai transmisi dampaknya ke
+                dapur UMKM dan daya beli rumah tangga Indonesia:
+              </p>
+
+              <div class="form-group">
+                <div
+                  style="display:flex; justify-content:space-between; font-weight:700; font-size:0.9rem; margin-bottom:0.5rem;">
+                  <span>Lonjakan Harga Komoditas Impor Dunia:</span>
+                  <span id="global-price-val" style="color:#dc2626;">+25%</span>
+                </div>
+                <input type="range" id="slider-global-price" min="0" max="100" value="25"
+                  style="width:100%; cursor:pointer;">
+              </div>
+
+              <div class="domino-chain">
+                <div class="domino-card">
+                  <div style="font-weight:700; color:var(--primary); margin-bottom:0.35rem;">1. Pasar Internasional
+                  </div>
+                  <div id="domino-step-1">Harga komoditas impor global melonjak +25% di pelabuhan internasional.</div>
+                </div>
+                <div class="domino-card">
+                  <div style="font-weight:700; color:var(--primary); margin-bottom:0.35rem;">2. Tekanan Biaya UMKM</div>
+                  <div id="domino-step-2">Biaya bahan baku UMKM tahu-tempe & kuliner melonjak +19%.</div>
+                </div>
+                <div class="domino-card">
+                  <div style="font-weight:700; color:var(--primary); margin-bottom:0.35rem;">3. Inflasi Makro
+                    (Cost-Push)</div>
+                  <div id="domino-step-3">Terjadi lonjakan inflasi dorongan biaya nasional sebesar +2.0%.</div>
+                </div>
+                <div class="domino-card">
+                  <div style="font-weight:700; color:var(--primary); margin-bottom:0.35rem;">4. Daya Beli Konsumen</div>
+                  <div id="domino-step-4">Daya beli riil masyarakat tergerus -1.5%, belanja non-pokok dipangkas.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pemutar Video Tersemat Bab 5 -->
+            <div class="chapter-video-section" id="video-box-bab-5"></div>
+          </div>
+
+          <div class="chapter-footer">
+            <button class="btn-complete" data-chapter="bab-5">
+              <span>○</span> Tandai Telah Selesai Dibaca
+            </button>
+            <a href="kuis.html" class="btn btn-primary btn-sm">Uji Pemahaman Bab 5 →</a>
+          </div>
+        </article>
+
+        <!-- ================= BAB 6 ================= -->
+        <article class="chapter-article" id="bab-6" data-fase="F">
+          <div class="chapter-header">
+            <div>
+              <div class="chapter-badge-wrap">
+                <span class="chapter-badge" style="background:#dcfce7; color:#15803d;">Fase F • Kelas XI</span>
+                <span class="chapter-badge" style="background:#dbeafe; color:#1e40af;">Ekonomi Makro</span>
+              </div>
+              <h2>Bab 6: Kebijakan Moneter, Fiskal & Ruang Kendali</h2>
+            </div>
+          </div>
+
+          <div class="chapter-content">
+            <p>
+              Stabilitas perekonomian makro dijaga melalui harmonisasi bauran kebijakan (<em>policy mix</em>) antara
+              <strong>Kebijakan Moneter</strong> oleh Bank Indonesia dan <strong>Kebijakan Fiskal</strong> oleh
+              Kementerian Keuangan melalui APBN.
+            </p>
+
+            <h3>Kartu Tips Cepat: Pembeda Moneter vs Fiskal</h3>
+            <div class="table-responsive">
+              <table class="concept-table">
+                <thead>
+                  <tr>
+                    <th>Aspek Pembeda</th>
+                    <th>Kebijakan Moneter (Bank Indonesia)</th>
+                    <th>Kebijakan Fiskal (Kementerian Keuangan)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Otoritas Pengambil Keputusan</strong></td>
+                    <td>Dewan Gubernur Bank Indonesia (Independen)</td>
+                    <td>Pemerintah (Kemenkeu) bersama DPR RI</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Fokus Sasaran</strong></td>
+                    <td>Likuiditas uang beredar, suku bunga kredit, nilai tukar</td>
+                    <td>Penerimaan pajak, belanja negara (APBN), subsidi</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Instrumen Utama</strong></td>
+                    <td>BI-Rate, Operasi Pasar Terbuka (SBN), GWM perbankan</td>
+                    <td>Tarif PPh/PPN, alokasi subsidi energi, belanja modal</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Kecepatan Implementasi</strong></td>
+                    <td>Cepat & fleksibel (diputuskan bulanan via RDG BI)</td>
+                    <td>Melalui siklus tahunan pengesahan undang-undang APBN</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Fitur Interaktif: Simulator Ruang Kendali Ekonomi (Economic Control Room) -->
+            <div class="control-room-panel">
+              <div class="control-room-header">
+                <div>
+                  <span class="section-badge" style="background:rgba(59,130,246,0.2); color:#93c5fd;">Simulator
+                    Interaktif</span>
+                  <h3 style="color:#ffffff; margin:0.35rem 0 0 0;">Ruang Kendali Ekonomi (Economic Control Room)</h3>
+                </div>
+                <span style="font-size:0.8rem; color:#94a3b8;">Uji Keahlian sebagai Menteri Keuangan & Gubernur
+                  BI</span>
+              </div>
+
+              <div class="form-group" style="margin-bottom: 1.5rem;">
+                <label class="lever-title">1. Pilih Skenario Krisis Ekonomi:</label>
+                <select id="control-scenario" class="lever-select">
+                  <option value="inflasi">Skenario A: Lonjakan Inflasi Global 8.5% & Depresiasi Rupiah</option>
+                  <option value="resesi">Skenario B: Resesi Domestik & Daya Beli Konsumen Anjlok</option>
+                  <option value="normal">Skenario C: Kondisi Perekonomian Stabil / Normal</option>
+                </select>
+              </div>
+
+              <div class="control-lever-group">
+                <div class="lever-card">
+                  <div class="lever-title">Tuas Moneter (Bank Indonesia)</div>
+                  <label style="font-size:0.75rem; color:#cbd5e1; display:block; margin-bottom:0.4rem;">Arah Suku Bunga
+                    BI-Rate:</label>
+                  <select id="control-bi-rate" class="lever-select">
+                    <option value="naik_drastis">Naikkan BI-Rate 75 bps (Moneter Kontraktif Kuat)</option>
+                    <option value="naik_moderat" selected>Naikkan BI-Rate 25 bps (Moneter Terukur)</option>
+                    <option value="tahan">Pertahankan Suku Bunga Acuan</option>
+                    <option value="turun">Turunkan BI-Rate 50 bps (Moneter Ekspansif)</option>
+                  </select>
+                </div>
+
+                <div class="lever-card">
+                  <div class="lever-title">Tuas Fiskal (Kementerian Keuangan)</div>
+                  <label style="font-size:0.75rem; color:#cbd5e1; display:block; margin-bottom:0.4rem;">Postur Anggaran
+                    APBN:</label>
+                  <select id="control-fiscal" class="lever-select">
+                    <option value="kontraktif" selected>Fiskal Kontraktif (Disiplin Belanja & Hemat Anggaran)</option>
+                    <option value="berimbang">Fiskal Berimbang (Defisit 0%)</option>
+                    <option value="ekspansif">Fiskal Ekspansif (Gelontorkan Belanja Stimulus & Bansos)</option>
+                  </select>
+                </div>
+
+                <div class="lever-card">
+                  <div class="lever-title">Alokasi Subsidi Energi</div>
+                  <label style="font-size:0.75rem; color:#cbd5e1; display:block; margin-bottom:0.4rem;">Kebijakan
+                    Subsidi BBM/LPG:</label>
+                  <select id="control-subsidy" class="lever-select">
+                    <option value="sasaran" selected>Subsidi Tertutup / Tepat Sasaran bagi Masyarakat Miskin</option>
+                    <option value="pangkas">Pangkas Subsidi Secara Penuh demi Ruang Fiskal</option>
+                    <option value="luas">Perbesar Subsidi Kompensasi Menyeluruh</option>
+                  </select>
+                </div>
+              </div>
+
+              <button id="btn-run-control" class="btn btn-secondary"
+                style="width:100%; margin-bottom:1.5rem; font-weight:700;">
+                ⚡ Jalankan Simulasi Ruang Kendali
+              </button>
+
+              <div class="control-score-board">
+                <div class="score-metric">
+                  <div class="metric-val" id="ctrl-res-score">85 / 100</div>
+                  <div class="metric-lbl">Skor Stabilitas Ekonomi</div>
+                </div>
+                <div class="score-metric">
+                  <div class="metric-val" id="ctrl-res-inflasi" style="color:#60a5fa;">Mereda ke 3.8%</div>
+                  <div class="metric-lbl">Proyeksi Laju Inflasi</div>
+                </div>
+                <div class="score-metric">
+                  <div class="metric-val" id="ctrl-res-growth" style="color:#f59e0b;">4.8%</div>
+                  <div class="metric-lbl">Pertumbuhan PDB Riil</div>
+                </div>
+              </div>
+
+              <div id="ctrl-res-feedback"
+                style="background:rgba(255,255,255,0.08); padding:1rem 1.25rem; border-radius:var(--radius-sm); margin-top:1.25rem; font-size:0.9rem; line-height:1.6; border-left:4px solid #34d399;">
+                <strong>Ulasan Evaluasi:</strong> Langkah moneter kontraktif dan fiskal disiplin sukses mendinginkan
+                laju inflasi tanpa memicu resesi berkepanjangan.
+              </div>
+            </div>
+
+            <!-- Pemutar Video Tersemat Bab 6 -->
+            <div class="chapter-video-section" id="video-box-bab-6"></div>
+          </div>
+
+          <div class="chapter-footer">
+            <button class="btn-complete" data-chapter="bab-6">
+              <span>○</span> Tandai Telah Selesai Dibaca
+            </button>
+            <a href="kuis.html" class="btn btn-primary btn-sm">Uji Pemahaman Bab 6 →</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= Footer ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>EKONOMIKA</h4>
+          <p>
+            Media Pembelajaran Interaktif Ekonomi SMA Kurikulum Merdeka Fase E & F. Dirancang untuk memfasilitasi
+            pembelajaran mandiri yang mendalam, aktif, dan terukur.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Menu Modul</h5>
+          <ul class="footer-links">
+            <li><a href="#bab-1">Bab 1: Biaya Peluang</a></li>
+            <li><a href="#bab-2">Bab 2: Circular Flow</a></li>
+            <li><a href="#bab-3">Bab 3: Keseimbangan Pasar</a></li>
+            <li><a href="#bab-4">Bab 4: Hilirisasi & PDB</a></li>
+            <li><a href="#bab-5">Bab 5: Pasar 4 Sektor</a></li>
+            <li><a href="#bab-6">Bab 6: Ruang Kendali</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Fitur Unggulan</h5>
+          <ul class="footer-links">
+            <li><a href="#modul-video">Pojok Video Edukasi</a></li>
+            <li><a href="#modul-qr">QR Code Ganda</a></li>
+            <li><a href="kuis.html">Uji Pemahaman Soal</a></li>
+            <li><a href="index.html#progres">Student Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Identitas Akademik</h5>
+          <p style="font-size: 0.85rem; color: #94a3b8; line-height: 1.6;">
+            Program Studi S1 Pendidikan Ekonomi (Kelas 1A)<br>
+            Tugas Mata Kuliah TIK<br>
+            Dosen Pengampu: <strong>Galih Bagaskoro, M.Kom.</strong>
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 EKONOMIKA — Media Pembelajaran Interaktif Ekonomi SMA.</div>
+        <div>100% Native Web (HTML5, CSS3, Vanilla JS, LocalStorage)</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/materi.js"></script>
+</body>
+
+</html>

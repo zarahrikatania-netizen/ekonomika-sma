@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EKONOMIKA — Media Pembelajaran Interaktif Ekonomi SMA</title>
+  <meta name="description"
+    content="Platform media pembelajaran interaktif Ekonomi SMA Kurikulum Merdeka Fase E (Kelas X) & Fase F (Kelas XI) dengan visual roadmap dan uji pemahaman kuis.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+  <!-- ================= Header & Navigasi ================= -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo" aria-label="Beranda EKONOMIKA">
+        <div class="brand-icon">E</div>
+        <div class="brand-text">
+          <span>EKONOMIKA</span>
+          <span>Ekonomi SMA</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html" class="nav-link active">Beranda</a></li>
+          <li><a href="#roadmap" class="nav-link">Peta Belajar</a></li>
+          <li><a href="#progres" class="nav-link">Progres Saya</a></li>
+          <li><a href="materi.html" class="nav-link">Modul Materi</a></li>
+          <li><a href="kuis.html" class="nav-link">Uji Pemahaman</a></li>
+          <li><a href="#tim" class="nav-link">Profil Tim</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-cta">
+        <a href="materi.html" class="btn btn-primary btn-sm">Mulai Belajar</a>
+      </div>
+
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Buka navigasi menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= Hero Section ================= -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="section-badge" style="background: rgba(59, 130, 246, 0.2); color: #93c5fd;">
+            Kurikulum Merdeka • Fase E (X) & Fase F (XI)
+          </div>
+          <h1>Media Pembelajaran Interaktif <span>Ekonomi SMA</span></h1>
+          <p class="hero-lead">
+            Eksplorasi konsep ekonomi mulai dari fondasi kelangkaan, mekanisme pasar mikroekonomi hingga stabilitas
+            moneter makroekonomi secara mandiri, terstruktur, dan terukur.
+          </p>
+          <div class="hero-cta">
+            <a href="materi.html" class="btn btn-secondary">
+              <span>📖 Mulai Belajar Materi</span>
+            </a>
+            <a href="kuis.html" class="btn btn-primary">
+              <span>🎯 Uji Pemahaman (Quiz)</span>
+            </a>
+          </div>
+          <div class="hero-highlights">
+            <div class="highlight-item">
+              <span class="highlight-icon">✓</span>
+              <span>Visual Roadmap Cabang Konsep</span>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-icon">✓</span>
+              <span>Penyimpanan Progres di Perangkat</span>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-icon">✓</span>
+              <span>Simulasi Soal Standar SMA</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card-header">
+            <div>
+              <span style="font-size: 0.8rem; color: #94a3b8; font-weight: 600;">STATUS BELAJAR</span>
+              <h3 style="color: #ffffff; font-size: 1.15rem; margin-top: 0.2rem;">Ekonomika Dashboard</h3>
+            </div>
+            <span class="hero-card-tag">Aktif</span>
+          </div>
+
+          <div class="hero-stat-row">
+            <div class="hero-stat-box">
+              <div class="hero-stat-number">6</div>
+              <div class="hero-stat-label">Total Modul Utama</div>
+            </div>
+            <div class="hero-stat-box">
+              <div class="hero-stat-number">2</div>
+              <div class="hero-stat-label">Jalur (Mikro & Makro)</div>
+            </div>
+          </div>
+
+          <div
+            style="background: rgba(255,255,255,0.06); padding: 1rem; border-radius: var(--radius-md); border: 1px solid rgba(255,255,255,0.1);">
+            <div style="display:flex; justify-content:space-between; margin-bottom: 0.5rem; font-size: 0.85rem;">
+              <span>Alur Pembelajaran</span>
+              <span style="color: #6ee7b7; font-weight: 700;">Mandiri & Terarah</span>
+            </div>
+            <div style="background: rgba(255,255,255,0.15); height: 8px; border-radius: 99px; overflow: hidden;">
+              <div style="background: linear-gradient(90deg, #60a5fa, #34d399); width: 100%; height: 100%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Student Progress Dashboard ================= -->
+    <section class="section section-alt" id="progres">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Monitoring Belajar</span>
+          <h2 class="section-title">Student Progress Dashboard</h2>
+          <p class="section-desc">Pantau perkembangan membaca modul dan capaian kuis Anda. Data tersimpan secara
+            otomatis di peramban lokal.</p>
+        </div>
+
+        <div class="progress-card">
+          <div class="progress-header">
+            <div>
+              <h3 style="font-size: 1.25rem; margin-bottom: 0.25rem;">Persentase Penyelesaian Kurikulum</h3>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0;">
+                Telah menyelesaikan <strong id="dash-completed-count" style="color: var(--primary);">0</strong> dari
+                <span id="dash-total-count">6</span> bab materi
+              </p>
+            </div>
+            <div style="text-align: right;">
+              <span id="dash-percent" style="font-size: 2rem; font-weight: 800; color: var(--secondary);">0%</span>
+            </div>
+          </div>
+
+          <div class="progress-bar-container">
+            <div class="progress-bar-fill" id="dash-bar-fill"></div>
+          </div>
+
+          <div class="dashboard-stats-grid">
+            <div class="stat-item-card">
+              <div class="stat-item-icon">🏆</div>
+              <div>
+                <div class="stat-item-value" id="dash-quiz-high">0 / 100</div>
+                <div class="stat-item-label">Skor Kuis Tertinggi</div>
+              </div>
+            </div>
+
+            <div class="stat-item-card">
+              <div class="stat-item-icon" id="dash-badge-icon">🌱</div>
+              <div>
+                <div class="stat-item-value" id="dash-badge-label" style="font-size: 1.05rem;">Siswa Pemula</div>
+                <div class="stat-item-label">Tingkat Kemampuan</div>
+              </div>
+            </div>
+
+            <div class="stat-item-card" style="justify-content: space-between;">
+              <div>
+                <div class="stat-item-value" style="font-size: 1rem; color: var(--text-muted);">Kelola Data</div>
+                <div class="stat-item-label">Reset riwayat belajar lokal</div>
+              </div>
+              <button class="btn btn-danger btn-sm" id="btn-reset-progress" title="Hapus riwayat lokal">
+                Reset
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Interactive Learning Roadmap ================= -->
+    <section class="section" id="roadmap">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Peta Konsep</span>
+          <h2 class="section-title">Interactive Learning Roadmap</h2>
+          <p class="section-desc">
+            Klik simpul bab materi di bawah untuk melompat langsung ke penjelasan materi interaktif.
+          </p>
+        </div>
+
+        <div class="roadmap-wrapper" id="roadmap-container">
+          <!-- Root Node: Fondasi Ekonomi -->
+          <div class="roadmap-root">
+            <div class="roadmap-node-main" onclick="window.location.href='materi.html#bab-1'">
+              <span
+                style="display:block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.9;">Pondasi
+                Utama</span>
+              <span style="font-size: 1.25rem;">🏛️ Bab 1: Masalah Ekonomi, Kelangkaan & Biaya Peluang</span>
+              <span style="display:block; font-size: 0.85rem; font-weight: normal; margin-top: 0.25rem; opacity: 0.9;">
+                Scarcity, 4 Pilar Sumber Daya, Simulasi Biaya Peluang & Kalkulator 50/30/20
+              </span>
+            </div>
+          </div>
+
+          <!-- Branch Container: Kiri (Mikro Fase E) & Kanan (Makro Fase F) -->
+          <div class="roadmap-branch-container">
+            <!-- Jalur Cabang 1: Ekonomi Mikro (Fase E Kelas X) -->
+            <div class="branch-col">
+              <div class="branch-header">
+                <span class="branch-icon">🔍</span>
+                <span class="branch-title">Jalur Ekonomi Mikro</span>
+                <span class="branch-badge fase-e">Fase E (Kelas X)</span>
+              </div>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+                Mempelajari perilaku rumah tangga konsumen, produsen, diagram arus melingkar interaktif, serta
+                keseimbangan pasar.
+              </p>
+
+              <div class="roadmap-nodes-list">
+                <a href="materi.html#bab-2" class="roadmap-step-card" data-chapter="bab-2">
+                  <div class="step-info">
+                    <span class="step-number">Bab 2 • Fase E</span>
+                    <span class="step-name">Pelaku Ekonomi & Arus Melingkar (Circular Flow)</span>
+                  </div>
+                  <span class="step-status-icon">○</span>
+                </a>
+
+                <a href="materi.html#bab-3" class="roadmap-step-card" data-chapter="bab-3">
+                  <div class="step-info">
+                    <span class="step-number">Bab 3 • Fase E</span>
+                    <span class="step-name">Permintaan, Penawaran & Keseimbangan Pasar</span>
+                  </div>
+                  <span class="step-status-icon">○</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Jalur Cabang 2: Ekonomi Makro (Fase F Kelas XI) -->
+            <div class="branch-col">
+              <div class="branch-header">
+                <span class="branch-icon">🌐</span>
+                <span class="branch-title">Jalur Ekonomi Makro</span>
+                <span class="branch-badge fase-f">Fase F (Kelas XI)</span>
+              </div>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+                Mempelajari agregat ekonomi nasional, PDB, hilirisasi nikel, perekonomian terbuka 4 sektor, serta ruang
+                kendali moneter-fiskal.
+              </p>
+
+              <div class="roadmap-nodes-list">
+                <a href="materi.html#bab-4" class="roadmap-step-card" data-chapter="bab-4">
+                  <div class="step-info">
+                    <span class="step-number">Bab 4 • Fase F</span>
+                    <span class="step-name">Pendapatan Nasional, Pertumbuhan & Hilirisasi</span>
+                  </div>
+                  <span class="step-status-icon">○</span>
+                </a>
+
+                <a href="materi.html#bab-5" class="roadmap-step-card" data-chapter="bab-5">
+                  <div class="step-info">
+                    <span class="step-number">Bab 5 • Fase F</span>
+                    <span class="step-name">Perekonomian Terbuka 4 Sektor & Studi Kasus</span>
+                  </div>
+                  <span class="step-status-icon">○</span>
+                </a>
+
+                <a href="materi.html#bab-6" class="roadmap-step-card" data-chapter="bab-6">
+                  <div class="step-info">
+                    <span class="step-number">Bab 6 • Fase F</span>
+                    <span class="step-name">Kebijakan Moneter, Fiskal & Simulator Kendali</span>
+                  </div>
+                  <span class="step-status-icon">○</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Profil Tim Penyusun ================= -->
+    <section class="section section-alt" id="tim">
+      <div class="container" style="text-align: center;">
+        <div class="section-header">
+          <span class="section-badge">Pengembang Platform</span>
+          <h2 class="section-title">Profil Tim Penyusun</h2>
+          <p class="section-desc">
+            Media pembelajaran ini dikembangkan untuk menunjang literasi ekonomi siswa SMA, sebagai bagian dari luaran
+            tugas akademik Teknologi Informasi & Komunikasi (TIK).
+          </p>
+        </div>
+
+        <!-- Academic Metadata Box -->
+        <div class="team-header-meta">
+          <div class="meta-group">
+            <span class="meta-label">Program Studi</span>
+            <span class="meta-value">S1 Pendidikan Ekonomi (Kelas 1A)</span>
+          </div>
+          <div class="meta-group">
+            <span class="meta-label">Mata Kuliah</span>
+            <span class="meta-value">Tugas TIK</span>
+          </div>
+          <div class="meta-group">
+            <span class="meta-label">Dosen Pengampu</span>
+            <span class="meta-value">Galih Bagaskoro, M.Kom.</span>
+          </div>
+        </div>
+
+        <!-- 6 Team Cards Grid -->
+        <div class="team-grid">
+          <!-- Anggota 1 -->
+          <div class="team-card">
+            <div class="team-avatar">AN</div>
+            <h3 class="team-name">Alfiya Nazilah</h3>
+            <div class="team-nim">NIM: 2602180</div>
+            <div class="team-role">Penyusun Materi & Desain Konsep</div>
+          </div>
+
+          <!-- Anggota 2 -->
+          <div class="team-card">
+            <div class="team-avatar">DA</div>
+            <h3 class="team-name">Dela Ayu Ningsih</h3>
+            <div class="team-nim">NIM: 2602238</div>
+            <div class="team-role">Penyusun Materi & Desain Antarmuka</div>
+          </div>
+
+          <!-- Anggota 3 -->
+          <div class="team-card">
+            <div class="team-avatar">FZ</div>
+            <h3 class="team-name">Feranika Zuhrotul Latifah</h3>
+            <div class="team-nim">NIM: 2602228</div>
+            <div class="team-role">Pengembang Bank Soal & Interaktivitas</div>
+          </div>
+
+          <!-- Anggota 4 -->
+          <div class="team-card">
+            <div class="team-avatar">RK</div>
+            <h3 class="team-name">Reva Kusdiyanti</h3>
+            <div class="team-nim">NIM: 2602041</div>
+            <div class="team-role">Penyusun Struktur Kurikulum & Evaluasi</div>
+          </div>
+
+          <!-- Anggota 5 -->
+          <div class="team-card">
+            <div class="team-avatar">RA</div>
+            <h3 class="team-name">Rifa Afifah</h3>
+            <div class="team-nim">NIM: 2602210</div>
+            <div class="team-role">Penyusun Konten Makroekonomi & Reviewer</div>
+          </div>
+
+          <!-- Anggota 6 -->
+          <div class="team-card">
+            <div class="team-avatar">ZA</div>
+            <h3 class="team-name">Zarah Rika Almumtania</h3>
+            <div class="team-nim">NIM: 2602218</div>
+            <div class="team-role">Integrasi Media & Uji Pengguna</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= Footer ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>EKONOMIKA</h4>
+          <p>
+            Media Pembelajaran Interaktif Ekonomi SMA berbasis Kurikulum Merdeka Fase E & Fase F. Dirancang untuk
+            memfasilitasi pembelajaran mandiri yang mendalam, aktif, dan menyenangkan.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Menu Cepat</h5>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="materi.html">Modul Pembelajaran</a></li>
+            <li><a href="kuis.html">Uji Pemahaman</a></li>
+            <li><a href="#roadmap">Peta Belajar</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Cakupan Fase</h5>
+          <ul class="footer-links">
+            <li><a href="materi.html#fase-e">Fase E (Kelas X)</a></li>
+            <li><a href="materi.html#fase-f">Fase F (Kelas XI)</a></li>
+            <li><a href="materi.html#glosarium">Glosarium Ekonomi</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Identitas Akademik</h5>
+          <p style="font-size: 0.85rem; color: #94a3b8; line-height: 1.6;">
+            Program Studi S1 Pendidikan Ekonomi (Kelas 1A)<br>
+            Tugas Mata Kuliah TIK<br>
+            Dosen Pengampu: <strong>Galih Bagaskoro, M.Kom.</strong>
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 EKONOMIKA — Media Pembelajaran Interaktif Ekonomi SMA. Hak Cipta Dilindungi.</div>
+        <div>HTML5 • CSS3 Murni • Vanilla JavaScript</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/roadmap.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

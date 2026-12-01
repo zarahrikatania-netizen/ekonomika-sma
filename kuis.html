@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evaluasi Pembelajaran (Interactive Quiz Engine) — EKONOMIKA</title>
+  <meta name="description"
+    content="Simulasi Evaluasi & Uji Pemahaman Ekonomi SMA Kurikulum Merdeka Fase E & F dengan auto-save draft, pengacak soal, diagnostik mikro-makro, KKM 75, dan QR Code hasil canvas native.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/quiz.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+  <!-- ================= Header & Navigasi ================= -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo" aria-label="Beranda EKONOMIKA">
+        <div class="brand-icon">E</div>
+        <div class="brand-text">
+          <span>EKONOMIKA</span>
+          <span>Ekonomi SMA</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html" class="nav-link">Beranda</a></li>
+          <li><a href="index.html#roadmap" class="nav-link">Peta Belajar</a></li>
+          <li><a href="index.html#progres" class="nav-link">Progres Saya</a></li>
+          <li><a href="materi.html" class="nav-link">Modul Materi</a></li>
+          <li><a href="kuis.html" class="nav-link active">Uji Pemahaman</a></li>
+          <li><a href="index.html#tim" class="nav-link">Profil Tim</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-cta">
+        <a href="materi.html" class="btn btn-outline btn-sm">Buka Modul Materi</a>
+      </div>
+
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Buka navigasi menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="quiz-wrapper">
+      <div class="quiz-card">
+
+        <!-- ================= 1. GERBANG IDENTITAS & PETUNJUK ================= -->
+        <div id="quiz-gate-view" class="quiz-gate-section">
+          <!-- Kotak Resume Draft Jika Ada -->
+          <div id="draft-resume-box"
+            style="display:none; background:#eff6ff; border:1.5px solid #93c5fd; border-radius:var(--radius-md); padding:1.25rem; margin-bottom:2rem; text-align:left;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+              <div>
+                <strong style="color:var(--primary); font-size:1rem;">💾 Sesi Belum Selesai Ditemukan!</strong>
+                <p id="draft-info-text" style="font-size:0.85rem; color:#334155; margin:0.25rem 0 0 0;"></p>
+              </div>
+              <div style="display:flex; gap:0.5rem;">
+                <button id="btn-resume-draft" class="btn btn-primary btn-sm">Lanjutkan Pengerjaan</button>
+                <button id="btn-discard-draft" class="btn btn-outline btn-sm">Mulai Sesi Baru</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="quiz-gate-header">
+            <span class="section-badge">Evaluasi Mandiri Terstandar</span>
+            <h1 style="font-size: 1.85rem; margin: 0.5rem 0;">Evaluasi Pembelajaran Ekonomi SMA</h1>
+            <p style="color: var(--text-muted); font-size: 1rem; line-height: 1.6;">
+              Uji ketuntasan kompetensi Kurikulum Merdeka (Fase E & Fase F). Soal dan opsi jawaban diacak secara dinamis
+              setiap sesi baru dengan penyimpanan draft lokal otomatis.
+            </p>
+          </div>
+
+          <!-- Petunjuk & Aturan Evaluasi -->
+          <div class="rules-summary-box">
+            <h3 style="font-size: 1.05rem; color: var(--primary); margin-bottom: 0.5rem;">📋 Ketentuan & Petunjuk
+              Evaluasi</h3>
+            <p style="font-size: 0.85rem; color: #475569; margin-bottom: 0.75rem;">
+              Bacalah dengan saksama seluruh ketentuan penilaian sebelum memulai pengerjaan:
+            </p>
+
+            <div class="rules-grid">
+              <div class="rule-item">
+                <div class="rule-icon">📝</div>
+                <div>
+                  <div class="rule-label">Jumlah Soal</div>
+                  <div class="rule-val">10 Pilihan Ganda (A-E)</div>
+                </div>
+              </div>
+              <div class="rule-item">
+                <div class="rule-icon">⚖️</div>
+                <div>
+                  <div class="rule-label">Bobot Nilai</div>
+                  <div class="rule-val">10 Poin / Soal (Max 100)</div>
+                </div>
+              </div>
+              <div class="rule-item">
+                <div class="rule-icon">🎯</div>
+                <div>
+                  <div class="rule-label">Kriteria Ketuntasan (KKM)</div>
+                  <div class="rule-val" style="color: var(--secondary);">Minimal 75 Poin</div>
+                </div>
+              </div>
+              <div class="rule-item">
+                <div class="rule-icon">🔀</div>
+                <div>
+                  <div class="rule-label">Sistem Pengacakan</div>
+                  <div class="rule-val">Soal & Opsi Acak (Fisher-Yates)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Form Identitas Siswa -->
+          <div class="student-form-box">
+            <h4 style="font-size: 1.05rem; color: var(--text-main); margin-bottom: 1rem;">
+              👤 Isi Identitas Siswa
+            </h4>
+
+            <div class="form-group">
+              <label class="form-label" for="student-name">Nama Lengkap Siswa:</label>
+              <input type="text" id="student-name" class="form-control" placeholder="Contoh: Muhammad Farhan" required>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+              <label class="form-label" for="student-class">Kelas / Jurusan:</label>
+              <input type="text" id="student-class" class="form-control" placeholder="Contoh: X-1 / XI IPS 2" required>
+            </div>
+
+            <button id="btn-start-quiz-session" class="btn btn-primary"
+              style="width: 100%; font-size: 1rem; padding: 0.85rem;">
+              Mulai Pengerjaan Evaluasi Sekarang →
+            </button>
+          </div>
+        </div>
+
+        <!-- ================= 2. ANTARMUKA PENGERJAAN SOAL ================= -->
+        <div id="quiz-active-view" style="display: none;">
+          <!-- Active Header Info -->
+          <div class="quiz-active-header">
+            <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+              <div class="student-info-pill">
+                <span>👤</span>
+                <span id="hdr-student-name">Siswa</span>
+                <span style="opacity:0.5;">|</span>
+                <span id="hdr-student-class" style="color:var(--primary);">Kelas</span>
+              </div>
+              <span style="font-size:0.75rem; color:var(--secondary); font-weight:700;">
+                ● Auto-save Draft Aktif
+              </span>
+            </div>
+
+            <div class="timer-pill">
+              <span>⏱️</span>
+              <span id="quiz-timer-display">00:00</span>
+            </div>
+          </div>
+
+          <!-- Navigasi Matriks Nomor 1-10 -->
+          <div class="quiz-nav-matrix-wrap">
+            <div class="matrix-header">
+              <span>Navigasi Nomor Soal:</span>
+              <div style="display:flex; gap:1rem; font-size:0.75rem; font-weight:600;">
+                <span style="display:flex; align-items:center; gap:0.3rem;">
+                  <span
+                    style="width:10px; height:10px; background:#d1fae5; border:1px solid #10b981; border-radius:2px;"></span>
+                  Terjawab
+                </span>
+                <span style="display:flex; align-items:center; gap:0.3rem;">
+                  <span
+                    style="width:10px; height:10px; background:#f1f5f9; border:1px solid #cbd5e1; border-radius:2px;"></span>
+                  Belum
+                </span>
+                <span style="display:flex; align-items:center; gap:0.3rem;">
+                  <span style="width:10px; height:10px; background:var(--primary); border-radius:2px;"></span> Aktif
+                </span>
+              </div>
+            </div>
+
+            <div class="number-grid" id="number-matrix-container">
+              <!-- Injected by quiz.js (1 to 10 nodes) -->
+            </div>
+          </div>
+
+          <!-- Question Content Box -->
+          <div class="question-content-box">
+            <div class="question-meta-tags">
+              <span class="q-badge" id="q-branch-badge">Ekonomi Mikro</span>
+              <span style="font-size:0.8rem; color:var(--text-muted); font-weight:600;" id="q-bab-ref">Bab 1</span>
+              <span style="font-size:0.8rem; color:var(--primary); font-weight:700; margin-left:auto;">
+                Nomor <span id="q-current-num">1</span> dari <span id="q-total-num">10</span>
+              </span>
+            </div>
+
+            <div class="question-text" id="q-text-body">
+              Pertanyaan soal akan ditampilkan di sini...
+            </div>
+
+            <!-- Opsi Jawaban (A-E) -->
+            <div class="options-stack" id="options-stack-box">
+              <!-- Injected by quiz.js -->
+            </div>
+          </div>
+
+          <!-- Action Controls Bar -->
+          <div class="quiz-nav-actions">
+            <button id="btn-quiz-prev" class="btn btn-outline">
+              ← Nomor Sebelumnya
+            </button>
+            <button id="btn-quiz-next" class="btn btn-primary">
+              Nomor Selanjutnya →
+            </button>
+          </div>
+        </div>
+
+        <!-- ================= MODAL KONFIRMASI SOAL KOSONG ================= -->
+        <div id="unanswered-modal" class="quiz-modal-backdrop" style="display:none;">
+          <div class="quiz-modal-box">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">⚠️</div>
+            <h3 style="font-size: 1.25rem; color: #b45309; margin-bottom: 0.5rem;">
+              Masih Ada Soal yang Belum Terjawab!
+            </h3>
+            <p style="font-size: 0.9rem; color: #475569; line-height: 1.6; margin-bottom: 1rem;">
+              Anda masih memiliki <strong id="modal-unanswered-count" style="color:#dc2626;">0</strong> nomor soal yang
+              belum diisi.
+            </p>
+            <div id="modal-unanswered-list"
+              style="background:var(--bg-alt); padding:0.6rem; border-radius:var(--radius-sm); font-size:0.85rem; font-weight:700; color:#334155; margin-bottom:1.5rem;">
+              Nomor: -
+            </div>
+            <div style="display:flex; gap:0.75rem; justify-content:center;">
+              <button id="btn-modal-review" class="btn btn-outline">
+                🔍 Periksa Kembali
+              </button>
+              <button id="btn-modal-force-submit" class="btn btn-danger">
+                Tetap Kumpulkan
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= 3. HASIL & DIAGNOSTIK BELAJAR ================= -->
+        <div id="quiz-result-view" style="display: none;">
+          <div class="result-header-panel">
+            <div id="res-score-circle" class="score-hero-circle pass">
+              <span id="res-score-val" class="score-huge-num">0</span>
+              <span style="font-size:0.8rem; opacity:0.85; text-transform:uppercase; font-weight:700;">Skor Akhir</span>
+            </div>
+
+            <div id="res-status-badge" class="status-badge-lg pass">
+              ✓ TUNTAS (Memenuhi KKM 75)
+            </div>
+
+            <h2 id="res-student-header" style="font-size: 1.35rem; margin: 0.5rem 0 0.25rem 0;">
+              Evaluasi Siswa
+            </h2>
+            <div
+              style="font-size: 0.9rem; color: var(--text-muted); display:flex; gap:1.25rem; justify-content:center; flex-wrap:wrap; margin-top:0.5rem;">
+              <span>⏱️ Durasi Pengerjaan: <strong id="res-duration-val">00:00</strong></span>
+              <span>✅ Akurasi: <strong id="res-correct-count">0 dari 10 Soal</strong></span>
+              <span>🎯 Batas KKM: <strong>75 Poin</strong></span>
+            </div>
+          </div>
+
+          <!-- Diagnostik Mikro vs Makro -->
+          <div class="diagnostic-section">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+              <div>
+                <h3 style="font-size: 1.15rem; color: var(--primary); margin:0;">
+                  📊 Analisis Diagnostik Penguasaan Materi
+                </h3>
+                <span style="font-size:0.8rem; color:var(--text-muted);">
+                  Pemetaan kekuatan kompetensi Ekonomi Mikro (Fase E) vs Ekonomi Makro (Fase F)
+                </span>
+              </div>
+            </div>
+
+            <div class="diagnostic-grid">
+              <!-- Diagnostik Mikro -->
+              <div class="diag-card">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-weight:700; font-size:0.95rem; color:var(--primary);">🔍 Jalur Ekonomi Mikro</span>
+                  <span id="diag-mikro-score" style="font-weight:800; font-size:1.05rem; color:var(--primary);">0 /
+                    50</span>
+                </div>
+                <div class="diag-bar-track">
+                  <div id="diag-mikro-fill" class="diag-bar-fill" style="width:0%; background:#10b981;"></div>
+                </div>
+                <p id="diag-mikro-status" style="font-size:0.8rem; color:#475569; margin-bottom:0.5rem;">-</p>
+                <a href="materi.html#fase-e" class="btn-study-ref">
+                  Buka Modul Mikro (Bab 1-3) ➔
+                </a>
+              </div>
+
+              <!-- Diagnostik Makro -->
+              <div class="diag-card">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-weight:700; font-size:0.95rem; color:var(--secondary);">🌐 Jalur Ekonomi
+                    Makro</span>
+                  <span id="diag-makro-score" style="font-weight:800; font-size:1.05rem; color:var(--secondary);">0 /
+                    50</span>
+                </div>
+                <div class="diag-bar-track">
+                  <div id="diag-makro-fill" class="diag-bar-fill" style="width:0%; background:#10b981;"></div>
+                </div>
+                <p id="diag-makro-status" style="font-size:0.8rem; color:#475569; margin-bottom:0.5rem;">-</p>
+                <a href="materi.html#fase-f" class="btn-study-ref">
+                  Buka Modul Makro (Bab 4-6) ➔
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- QR Code Hasil Belajar Canvas Native Zero-Dependency -->
+          <div class="result-qr-box">
+            <div style="display:flex; align-items:center; gap:1.25rem; flex-wrap:wrap;">
+              <canvas id="quiz-result-qr-canvas" class="result-qr-canvas" width="150" height="150"></canvas>
+              <div style="max-width:420px; text-align:left;">
+                <span class="section-badge" style="background:#dbeafe; color:#1e40af;">Verifikasi Skor Digital</span>
+                <h4 style="font-size:1.1rem; margin:0.25rem 0;">QR Code Sertifikat Hasil Belajar</h4>
+                <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.5; margin-bottom:0.75rem;">
+                  Matriks QR di samping digenerate menggunakan HTML5 Canvas native murni. Berisi ringkasan identitas,
+                  nilai akhir, status KKM, dan stempel waktu verifikasi.
+                </p>
+                <button id="btn-download-result-qr" class="btn btn-outline btn-sm">
+                  ⬇ Unduh Kartu Nilai (PNG)
+                </button>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+              <button id="btn-retake-quiz" class="btn btn-secondary">
+                🔄 Ulangi Evaluasi (Acak Ulang)
+              </button>
+              <a href="index.html#progres" class="btn btn-primary">
+                📊 Ke Dashboard Beranda
+              </a>
+            </div>
+          </div>
+
+          <!-- Riwayat Percobaan Siswa (LocalStorage) -->
+          <div class="history-section">
+            <h3 style="font-size: 1.15rem; color: var(--text-main); margin-bottom: 0.75rem;">
+              📜 Riwayat Percobaan Evaluasi Anda (Tersimpan Lokal)
+            </h3>
+            <div class="table-responsive">
+              <table class="history-table">
+                <thead>
+                  <tr>
+                    <th>Sesi & Tanggal</th>
+                    <th>Identitas Siswa</th>
+                    <th>Skor Perolehan</th>
+                    <th>Status Kelulusan</th>
+                    <th>Durasi</th>
+                  </tr>
+                </thead>
+                <tbody id="history-table-body">
+                  <!-- Injected by quiz.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Pembahasan Detail per Soal -->
+          <div style="margin-top: 3rem; border-top: 2px solid var(--border-color); padding-top: 2rem;">
+            <div
+              style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:0.5rem;">
+              <div>
+                <h3 style="font-size: 1.25rem; color: var(--primary); margin:0;">
+                  💡 Pembahasan Ilmiah & Kunci Jawaban Lengkap
+                </h3>
+                <span style="font-size:0.85rem; color:var(--text-muted);">
+                  Tinjau setiap nomor untuk memperdalam pemahaman konsep dan rumus terkait.
+                </span>
+              </div>
+            </div>
+
+            <div id="review-cards-container">
+              <!-- Injected by quiz.js -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= Footer ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>EKONOMIKA</h4>
+          <p>
+            Media Pembelajaran Interaktif Ekonomi SMA Kurikulum Merdeka Fase E & F. Evaluasi mandiri berbobot dengan
+            penilaian terstandar.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Navigasi Utama</h5>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="materi.html">Modul Pembelajaran</a></li>
+            <li><a href="kuis.html">Uji Pemahaman</a></li>
+            <li><a href="index.html#progres">Dashboard Siswa</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Identitas Akademik</h5>
+          <p style="font-size: 0.85rem; color: #94a3b8; line-height: 1.6;">
+            Program Studi S1 Pendidikan Ekonomi (Kelas 1A)<br>
+            Tugas Mata Kuliah TIK<br>
+            Dosen Pengampu: <strong>Galih Bagaskoro, M.Kom.</strong>
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Sistem Evaluasi</h5>
+          <p style="font-size: 0.85rem; color: #94a3b8; line-height: 1.6;">
+            10 Soal Pilihan Ganda (A-E)<br>
+            KKM = 75 Poin<br>
+            Offline Ready & Zero-Dependency Native
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 EKONOMIKA — Media Pembelajaran Interaktif Ekonomi SMA.</div>
+        <div>Pendidikan Ekonomi 1A</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+
+</html>
