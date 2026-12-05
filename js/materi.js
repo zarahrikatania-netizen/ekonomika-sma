@@ -7,54 +7,64 @@
 /**
  * ==========================================================================
  * KONFIGURASI VIDEO_MATERI (Bab 1 s.d. Bab 6)
- * Anda dapat mengganti judul, durasi, tautan video, atau deskripsi kapan saja di sini.
- * Format sumberEmbed:
- * - YouTube: 'https://www.youtube.com/embed/VIDEO_ID' (atau link https://youtu.be/... / watch?v=...)
- * - File MP4: 'https://domain.com/video.mp4' atau 'video/bab1.mp4'
- * - Fallback: Kosongkan '' atau null jika video belum tersedia
+ * Menggunakan pemetaan resmi Video YouTube per bab dengan URL embed standar:
+ * https://www.youtube.com/embed/[VIDEO_ID]?rel=0&playsinline=1
+ * Anda dapat mengganti videoId, watchUrl, judul, durasi, atau deskripsi kapan saja.
  * ==========================================================================
  */
 const VIDEO_MATERI = {
   'bab-1': {
     id: 'bab-1',
+    videoId: 'vxXW8xLjXTw',
     judul: 'Bab 1: Konsep Kelangkaan & Biaya Peluang (Opportunity Cost)',
     durasi: '08:45',
-    sumberEmbed: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+    sumberEmbed: 'https://www.youtube.com/embed/vxXW8xLjXTw?rel=0&playsinline=1',
+    watchUrl: 'https://youtu.be/vxXW8xLjXTw?si=RMmkWWPhYLxrhGbl',
     deskripsiSingkat: 'Penjelasan mendalam mengenai hakikat kelangkaan (scarcity), 4 faktor produksi, cara menghitung biaya peluang, dan skala prioritas.'
   },
   'bab-2': {
     id: 'bab-2',
+    videoId: 'o0kBjCXM1W0',
     judul: 'Bab 2: Pelaku Kegiatan Ekonomi & Circular Flow Diagram',
     durasi: '10:15',
-    sumberEmbed: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+    sumberEmbed: 'https://www.youtube.com/embed/o0kBjCXM1W0?rel=0&playsinline=1',
+    watchUrl: 'https://youtu.be/o0kBjCXM1W0?si=rVd9j78ylmPdFHtU',
     deskripsiSingkat: 'Visualisasi interaksi arus barang dan uang antara RTK dan RTP di pasar input dan pasar output, serta transisi menuju circular economy.'
   },
   'bab-3': {
     id: 'bab-3',
+    videoId: 'GWBuIeXzmRw',
     judul: 'Bab 3: Hukum Permintaan, Penawaran & Keseimbangan Pasar',
     durasi: '12:30',
-    sumberEmbed: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+    sumberEmbed: 'https://www.youtube.com/embed/GWBuIeXzmRw?rel=0&playsinline=1',
+    watchUrl: 'https://youtu.be/GWBuIeXzmRw?si=B8l-8mDZNCIETkwR',
     deskripsiSingkat: 'Pembahasan kurva permintaan-penawaran, perhitungan titik ekuilibrium (Pe, Qe), kebijakan ceiling/floor price, dan integrasi pembayaran QRIS.'
   },
   'bab-4': {
     id: 'bab-4',
+    videoId: '6siz7jSeJIw',
     judul: 'Bab 4: Pendapatan Nasional, Pertumbuhan & Hilirisasi Nikel',
     durasi: '11:20',
-    sumberEmbed: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+    sumberEmbed: 'https://www.youtube.com/embed/6siz7jSeJIw?rel=0&playsinline=1',
+    watchUrl: 'https://youtu.be/6siz7jSeJIw?si=kr72JfmTtdFPHvUn',
     deskripsiSingkat: 'Menelusuri hierarki perhitungan PDB hingga Disposable Income, 3 metode perhitungan, dan studi kasus hilirisasi mineral bernilai tambah.'
   },
   'bab-5': {
     id: 'bab-5',
-    judul: 'Bab 5: Perekonomian Terbuka 4 Sektor & Perdagangan Global',
+    videoId: '6Im-EpVSVAQ',
+    judul: 'Bab 5: Perekonomian Terbuka 4 Sektor & Circular Flow',
     durasi: '09:40',
-    sumberEmbed: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+    sumberEmbed: 'https://www.youtube.com/embed/6Im-EpVSVAQ?rel=0&playsinline=1',
+    watchUrl: 'https://youtu.be/6Im-EpVSVAQ?si=eXWvAA78dTcgbepT',
     deskripsiSingkat: 'Peran pemerintah (RTN) dan masyarakat luar negeri (RTLN), tabel balas jasa 4 pelaku, serta transmisi gejolak harga komoditas global ke UMKM.'
   },
   'bab-6': {
     id: 'bab-6',
+    videoId: 'Z1Wp-SgYXws',
     judul: 'Bab 6: Bauran Kebijakan Moneter, Fiskal APBN & Stabilitas Inflasi',
     durasi: '13:15',
-    sumberEmbed: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+    sumberEmbed: 'https://www.youtube.com/embed/Z1Wp-SgYXws?rel=0&playsinline=1',
+    watchUrl: 'https://youtu.be/Z1Wp-SgYXws?si=OMEDytV0lJqnusTr',
     deskripsiSingkat: 'Instrumen moneter Bank Indonesia (BI-Rate, GWM, OPT) vs instrumen fiskal APBN Kemenkeu dalam menjaga stabilitas makro ekonomi nasional.'
   }
 };
@@ -85,11 +95,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // Bab 6: Simulator Ruang Kendali Ekonomi (Economic Control Room)
   initControlRoomSimulator();
 
-  // Fitur Pemutar Video Tersemat (Bab 1 s.d. Bab 6) & Top Section
+  // Fitur 1: Pemutar Video Tersemat (Bab 1 s.d. Bab 6 & Top Showcase)
   renderChapterVideoPlayers();
   initTopInteractiveVideoPlayer();
 
-  // Fitur QR Code Ganda
+  // Fitur 2: QR Code Ganda (Generator/Download & Pemindai Cepat)
   initNativeQrModule();
 });
 
@@ -181,6 +191,20 @@ function initCompletionButtons() {
 function initScrollSpy() {
   const articles = document.querySelectorAll('.chapter-article');
   const navItems = document.querySelectorAll('.chapter-nav-item');
+  let lastSyncedChapter = '';
+
+  // Sinkronkan juga saat tautan bab di sidebar diklik langsung
+  navItems.forEach(item => {
+    const link = item.querySelector('a');
+    if (link) {
+      link.addEventListener('click', () => {
+        const chapterId = item.getAttribute('data-chapter');
+        if (chapterId && typeof window.syncActiveQrChapter === 'function') {
+          window.syncActiveQrChapter(chapterId);
+        }
+      });
+    }
+  });
 
   window.addEventListener('scroll', () => {
     let currentId = '';
@@ -201,6 +225,13 @@ function initScrollSpy() {
           item.classList.add('active');
         }
       });
+
+      if (currentId !== lastSyncedChapter) {
+        lastSyncedChapter = currentId;
+        if (typeof window.syncActiveQrChapter === 'function') {
+          window.syncActiveQrChapter(currentId);
+        }
+      }
     }
   });
 }
@@ -793,102 +824,95 @@ function initControlRoomSimulator() {
 }
 
 /* ==========================================================================
-   8. Fitur Pemutar Video Tersemat (Bab 1 s.d. Bab 6 & Top Showcase)
+   8. Fitur Pemutar Video YouTube Tersemat (Bab 1 s.d. Bab 6 & Top Showcase)
    ========================================================================== */
 
-// Helper untuk menormalisasi tautan YouTube (embed vs watch vs youtu.be)
-function parseVideoSource(rawUrl) {
-  if (!rawUrl || typeof rawUrl !== 'string') {
+// Helper untuk menormalisasi tautan YouTube ke URL embed standar & URL tonton
+function parseVideoSource(videoObj) {
+  if (!videoObj || typeof videoObj.sumberEmbed !== 'string') {
     return { type: 'fallback', embedUrl: '', directUrl: '' };
   }
 
-  const clean = rawUrl.trim();
-  if (clean === '') {
+  const rawUrl = videoObj.sumberEmbed.trim();
+  if (rawUrl === '') {
     return { type: 'fallback', embedUrl: '', directUrl: '' };
   }
 
-  // YouTube Links
-  if (clean.includes('youtube.com/embed/')) {
-    const direct = clean.replace('/embed/', '/watch?v=');
-    return { type: 'youtube', embedUrl: clean, directUrl: direct };
-  }
-  if (clean.includes('youtube.com/watch?v=')) {
-    const id = clean.split('watch?v=')[1].split('&')[0];
-    return { type: 'youtube', embedUrl: `https://www.youtube.com/embed/${id}`, directUrl: clean };
-  }
-  if (clean.includes('youtu.be/')) {
-    const id = clean.split('youtu.be/')[1].split('?')[0];
-    return { type: 'youtube', embedUrl: `https://www.youtube.com/embed/${id}`, directUrl: `https://www.youtube.com/watch?v=${id}` };
+  let videoId = videoObj.videoId || '';
+
+  if (!videoId && rawUrl.includes('youtube.com/embed/')) {
+    videoId = rawUrl.split('youtube.com/embed/')[1].split(/[?&/]/)[0];
+  } else if (!videoId && rawUrl.includes('youtube.com/watch?v=')) {
+    videoId = rawUrl.split('watch?v=')[1].split('&')[0];
+  } else if (!videoId && rawUrl.includes('youtu.be/')) {
+    videoId = rawUrl.split('youtu.be/')[1].split(/[?&/]/)[0];
   }
 
-  // MP4 Video File
-  if (clean.toLowerCase().endsWith('.mp4') || clean.toLowerCase().includes('.mp4')) {
-    return { type: 'mp4', embedUrl: clean, directUrl: clean };
+  if (videoId) {
+    const embedUrl = `https://www.youtube.com/embed/${videoId}?rel=0&playsinline=1`;
+    const directUrl = videoObj.watchUrl || `https://www.youtube.com/watch?v=${videoId}`;
+    return { type: 'youtube', embedUrl, directUrl };
   }
 
-  // Other direct video / iframe link
-  return { type: 'iframe', embedUrl: clean, directUrl: clean };
+  return { type: 'iframe', embedUrl: rawUrl, directUrl: videoObj.watchUrl || rawUrl };
 }
 
-// Render pemutar video responsif (16:9) di bawah/samping setiap bab
+function createVideoIframeHtml(video, parsed, isLazy) {
+  const lazyAttr = isLazy ? 'loading="lazy"' : '';
+  return `
+    <div class="video-responsive-16-9">
+      <iframe
+        src="${parsed.embedUrl}"
+        title="${video.judul}"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+        ${lazyAttr}>
+      </iframe>
+    </div>
+  `;
+}
+
+function buildVideoPlayerMarkup(video, parsed, isLazy = true) {
+  let playerHtml = '';
+  let btnHtml = '';
+
+  if (parsed.type === 'youtube' || parsed.type === 'iframe') {
+    playerHtml = createVideoIframeHtml(video, parsed, isLazy);
+    btnHtml = `
+      <a href="${parsed.directUrl}" target="_blank" rel="noopener noreferrer" class="btn-open-video-tab">
+        ↗ Buka Video di Tab Baru
+      </a>
+    `;
+  } else {
+    playerHtml = `
+      <div class="video-responsive-16-9">
+        <div class="video-fallback-card">
+          <div class="fallback-icon">🎬</div>
+          <h4>Video Pembelajaran Sedang Disiapkan</h4>
+          <p>Tautan video YouTube untuk ${video.judul} belum disematkan pada konfigurasi <code>VIDEO_MATERI</code>.</p>
+        </div>
+      </div>
+    `;
+    btnHtml = `
+      <span class="btn-open-video-tab" style="opacity:0.6; cursor:not-allowed; background:#f1f5f9; border-color:#cbd5e1;">
+        ↗ Tautan Video Belum Tersedia
+      </span>
+    `;
+  }
+
+  return { playerHtml, btnHtml };
+}
+
+// Render pemutar video responsif (16:9) di bagian bawah setiap bab (Bab 1 - Bab 6)
 function renderChapterVideoPlayers() {
   Object.keys(VIDEO_MATERI).forEach(babId => {
     const video = VIDEO_MATERI[babId];
     const container = document.getElementById(`video-box-${babId}`);
     if (!container) return;
 
-    const parsed = parseVideoSource(video.sumberEmbed);
-    let playerHtml = '';
-    let btnHtml = '';
-
-    if (parsed.type === 'youtube' || parsed.type === 'iframe') {
-      playerHtml = `
-        <div class="video-responsive-16-9">
-          <iframe 
-            src="${parsed.embedUrl}" 
-            title="${video.judul}" 
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-            allowfullscreen 
-            loading="lazy">
-          </iframe>
-        </div>
-      `;
-      btnHtml = `
-        <a href="${parsed.directUrl}" target="_blank" rel="noopener noreferrer" class="btn-open-video-tab">
-          ↗ Buka Video di Tab Baru
-        </a>
-      `;
-    } else if (parsed.type === 'mp4') {
-      playerHtml = `
-        <div class="video-responsive-16-9">
-          <video controls playsinline preload="metadata" class="responsive-video-player">
-            <source src="${parsed.embedUrl}" type="video/mp4">
-            Peramban Anda tidak mendukung pemutar video HTML5.
-          </video>
-        </div>
-      `;
-      btnHtml = `
-        <a href="${parsed.directUrl}" target="_blank" rel="noopener noreferrer" class="btn-open-video-tab">
-          ↗ Buka Video di Tab Baru
-        </a>
-      `;
-    } else {
-      // Fallback Card jika video belum diisi
-      playerHtml = `
-        <div class="video-responsive-16-9">
-          <div class="video-fallback-card">
-            <div class="fallback-icon">🎬</div>
-            <h4>Video Pembelajaran Sedang Disiapkan</h4>
-            <p>Tautan video untuk ${video.judul} belum disematkan pada objek konfigurasi <code>VIDEO_MATERI</code>. Anda dapat menambahkan link YouTube atau file .mp4 kapan saja.</p>
-          </div>
-        </div>
-      `;
-      btnHtml = `
-        <span class="btn-open-video-tab" style="opacity:0.6; cursor:not-allowed; background:#f1f5f9; border-color:#cbd5e1;">
-          ↗ Tautan Video Belum Tersedia
-        </span>
-      `;
-    }
+    const parsed = parseVideoSource(video);
+    const { playerHtml, btnHtml } = buildVideoPlayerMarkup(video, parsed, true);
 
     container.innerHTML = `
       <div class="chapter-video-header">
@@ -903,11 +927,32 @@ function renderChapterVideoPlayers() {
       ${playerHtml}
       <div class="chapter-video-footer">
         <span style="font-size:0.8rem; color:var(--text-muted);">
-          Format Video Responsif (Rasio 16:9)
+          YouTube Embed Responsif (Rasio 16:9)
         </span>
-        ${btnHtml}
+        <div class="qr-action-group">
+          <button type="button" class="btn btn-outline btn-sm btn-gen-chapter-qr" data-bab-qr="${babId}">
+            📱 Generate QR Bab Ini
+          </button>
+          ${btnHtml}
+        </div>
       </div>
     `;
+  });
+
+  // Pintasan dari setiap bab ke modul QR Code Ganda
+  document.querySelectorAll('.btn-gen-chapter-qr').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const babId = btn.getAttribute('data-bab-qr');
+      const targetSelect = document.getElementById('qr-target-select');
+      if (targetSelect) {
+        targetSelect.value = babId;
+        targetSelect.dispatchEvent(new Event('change'));
+      }
+      const qrSection = document.getElementById('modul-qr');
+      if (qrSection) {
+        qrSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
   });
 }
 
@@ -924,28 +969,17 @@ function initTopInteractiveVideoPlayer() {
     const video = VIDEO_MATERI[babId];
     if (!video) return;
 
-    const parsed = parseVideoSource(video.sumberEmbed);
+    const parsed = parseVideoSource(video);
 
     if (parsed.type === 'youtube' || parsed.type === 'iframe') {
       container.innerHTML = `
-        <iframe 
-          src="${parsed.embedUrl}" 
-          title="${video.judul}" 
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-          allowfullscreen 
-          loading="lazy">
+        <iframe
+          src="${parsed.embedUrl}"
+          title="${video.judul}"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
         </iframe>
-      `;
-      if (btnExternal) {
-        btnExternal.style.display = 'inline-flex';
-        btnExternal.href = parsed.directUrl;
-      }
-    } else if (parsed.type === 'mp4') {
-      container.innerHTML = `
-        <video controls playsinline preload="metadata" class="responsive-video-player">
-          <source src="${parsed.embedUrl}" type="video/mp4">
-          Peramban Anda tidak mendukung pemutar video HTML5.
-        </video>
       `;
       if (btnExternal) {
         btnExternal.style.display = 'inline-flex';
@@ -956,7 +990,7 @@ function initTopInteractiveVideoPlayer() {
         <div class="video-fallback-card">
           <div class="fallback-icon">🎬</div>
           <h4>Video Pembelajaran Sedang Disiapkan</h4>
-          <p>Tautan video untuk ${video.judul} belum disematkan pada konfigurasi <code>VIDEO_MATERI</code>.</p>
+          <p>Tautan video YouTube untuk ${video.judul} belum disematkan pada konfigurasi <code>VIDEO_MATERI</code>.</p>
         </div>
       `;
       if (btnExternal) {
@@ -975,131 +1009,239 @@ function initTopInteractiveVideoPlayer() {
       tab.classList.add('active');
       const babKey = tab.getAttribute('data-video-id');
       setTopVideo(babKey);
+      if (typeof window.syncActiveQrChapter === 'function') {
+        window.syncActiveQrChapter(babKey);
+      }
     });
   });
 
-  // Default video pertama (bab-1)
   setTopVideo('bab-1');
 }
 
 /* ==========================================================================
-   9. Fitur Lintas Bab: QR Code Ganda Native (Canvas Generator & Scanner Cepat)
+   9. Fitur Lintas Bab: QR Code Ganda (Aset Gambar QR Per Bab & Pemindai Cepat)
    ========================================================================== */
+
+const PUBLIC_MATERI_BASE_URL = 'https://ekonomika-sma.github.io/materi.html';
+
+const QR_CHAPTER_ASSETS = {
+  'bab-1': {
+    babId: 'bab-1',
+    label: 'Bab 1: Masalah Ekonomi, Kelangkaan & Biaya Peluang',
+    imagePath: 'IMG-QR/Bab 1.png',
+    downloadName: 'QR-Bab-1-EKONOMIKA.png'
+  },
+  'bab-2': {
+    babId: 'bab-2',
+    label: 'Bab 2: Pelaku Ekonomi & Arus Melingkar (Circular Flow)',
+    imagePath: 'IMG-QR/Bab 2.png',
+    downloadName: 'QR-Bab-2-EKONOMIKA.png'
+  },
+  'bab-3': {
+    babId: 'bab-3',
+    label: 'Bab 3: Permintaan, Penawaran & Keseimbangan Pasar',
+    imagePath: 'IMG-QR/Bab 3.png',
+    downloadName: 'QR-Bab-3-EKONOMIKA.png'
+  },
+  'bab-4': {
+    babId: 'bab-4',
+    label: 'Bab 4: Pendapatan Nasional, Pertumbuhan & Hilirisasi',
+    imagePath: 'IMG-QR/Bab 4.png',
+    downloadName: 'QR-Bab-4-EKONOMIKA.png'
+  },
+  'bab-5': {
+    babId: 'bab-5',
+    label: 'Bab 5: Perekonomian Terbuka 4 Sektor',
+    imagePath: 'IMG-QR/Bab 5.png',
+    downloadName: 'QR-Bab-5-EKONOMIKA.png'
+  },
+  'bab-6': {
+    babId: 'bab-6',
+    label: 'Bab 6: Kebijakan Moneter, Fiskal & Ruang Kendali',
+    imagePath: 'IMG-QR/Bab 6.png',
+    downloadName: 'QR-Bab-6-EKONOMIKA.png'
+  }
+};
+
+function getPublicMateriBaseUrl() {
+  const proto = window.location.protocol;
+  const host = window.location.hostname || '';
+  const isLocalHost =
+    host === '' ||
+    host === 'localhost' ||
+    host === '127.0.0.1' ||
+    host === '[::1]' ||
+    /^192\.168\.|^10\.|^172\.(1[6-9]|2\d|3[01])\./.test(host);
+
+  if (proto === 'https:' && !isLocalHost) {
+    return `${window.location.origin}${window.location.pathname}`;
+  }
+  return PUBLIC_MATERI_BASE_URL;
+}
+
+function downloadQrImageAsset(imagePath, filename) {
+  if (!imagePath) return;
+  const link = document.createElement('a');
+  link.href = imagePath;
+  link.download = filename || 'QR-EKONOMIKA.png';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
 function initNativeQrModule() {
-  const canvas = document.getElementById('qr-code-canvas');
+  const qrImg = document.getElementById('qr-code-img');
+  const qrFallback = document.getElementById('qr-img-fallback');
+  const qrFallbackMsg = document.getElementById('qr-fallback-msg');
+  const qrActiveLabel = document.getElementById('qr-active-label');
   const btnDownload = document.getElementById('btn-download-qr');
+  const btnCopyUrl = document.getElementById('btn-copy-qr-url');
   const urlInput = document.getElementById('qr-share-url');
+  const targetSelect = document.getElementById('qr-target-select');
   const scanPresetButtons = document.querySelectorAll('.btn-qr-preset');
   const quickInput = document.getElementById('qr-scan-input');
   const btnProcessScan = document.getElementById('btn-process-scan');
   const scanFeedback = document.getElementById('qr-scan-feedback');
 
-  if (!canvas) return;
+  if (!qrImg) return;
 
-  // Set default current URL
-  if (urlInput) {
-    urlInput.value = window.location.href.split('#')[0];
-  }
+  let currentAsset = QR_CHAPTER_ASSETS['bab-1'];
+  let isFallbackActive = false;
 
-  // Draw native QR code matrix
-  function generateNativeQR(text) {
-    const ctx = canvas.getContext('2d');
-    const size = canvas.width;
-    ctx.clearRect(0, 0, size, size);
+  qrImg.addEventListener('load', () => {
+    isFallbackActive = false;
+    qrImg.style.display = 'block';
+    if (qrFallback) qrFallback.style.display = 'none';
+  });
 
-    // White background
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, size, size);
+  qrImg.addEventListener('error', () => {
+    isFallbackActive = true;
+    qrImg.style.display = 'none';
+    if (qrFallback) qrFallback.style.display = 'flex';
+    if (qrFallbackMsg && currentAsset) {
+      qrFallbackMsg.textContent = `File ${currentAsset.imagePath} belum ditemukan.`;
+    }
+  });
 
-    // Deterministic pseudo-random matrix based on text hash
-    let hash = 0;
-    for (let i = 0; i < text.length; i++) {
-      hash = (hash << 5) - hash + text.charCodeAt(i);
-      hash |= 0;
+  function updateQrDisplay(targetKey) {
+    const cleanKey = (targetKey || 'bab-1').toLowerCase().trim();
+    const isVideoTarget = cleanKey.startsWith('video-');
+    const babKey = isVideoTarget ? cleanKey.replace('video-', '') : cleanKey;
+    const asset = QR_CHAPTER_ASSETS[babKey];
+
+    if (!asset) {
+      isFallbackActive = true;
+      currentAsset = null;
+      qrImg.style.display = 'none';
+      if (qrFallback) qrFallback.style.display = 'flex';
+      if (qrFallbackMsg) qrFallbackMsg.textContent = 'Pilih bab 1 s.d. bab 6 untuk menampilkan gambar QR.';
+      if (qrActiveLabel) qrActiveLabel.textContent = 'Bab Belum Dipilih';
+      if (urlInput) urlInput.value = getPublicMateriBaseUrl();
+      return;
     }
 
-    const gridSize = 25; // 25x25 QR matrix
-    const cellSize = Math.floor((size - 20) / gridSize);
-    const offset = Math.floor((size - gridSize * cellSize) / 2);
+    currentAsset = asset;
 
-    ctx.fillStyle = '#0f172a';
-
-    // Finder patterns (3 corners: top-left, top-right, bottom-left)
-    function drawFinder(startX, startY) {
-      for (let r = 0; r < 7; r++) {
-        for (let c = 0; c < 7; c++) {
-          if (
-            r === 0 || r === 6 || c === 0 || c === 6 || // Outer square
-            (r >= 2 && r <= 4 && c >= 2 && c <= 4)     // Inner solid 3x3
-          ) {
-            ctx.fillRect(offset + (startX + c) * cellSize, offset + (startY + r) * cellSize, cellSize, cellSize);
-          }
-        }
+    if (targetSelect && targetSelect.value !== cleanKey) {
+      const optionExists = Array.from(targetSelect.options).some(opt => opt.value === cleanKey);
+      if (optionExists) {
+        targetSelect.value = cleanKey;
       }
     }
 
-    drawFinder(0, 0);
-    drawFinder(gridSize - 7, 0);
-    drawFinder(0, gridSize - 7);
+    if (qrImg.getAttribute('src') !== asset.imagePath) {
+      qrImg.setAttribute('src', asset.imagePath);
+    }
+    qrImg.setAttribute('alt', `QR Code ${asset.label}`);
 
-    // Timing patterns
-    for (let i = 8; i < gridSize - 8; i++) {
-      if (i % 2 === 0) {
-        ctx.fillRect(offset + i * cellSize, offset + 6 * cellSize, cellSize, cellSize);
-        ctx.fillRect(offset + 6 * cellSize, offset + i * cellSize, cellSize, cellSize);
-      }
+    if (qrActiveLabel) {
+      qrActiveLabel.textContent = isVideoTarget ? `${asset.label} (Video)` : asset.label;
     }
 
-    // Data grid fill
-    let seed = Math.abs(hash);
-    for (let r = 0; r < gridSize; r++) {
-      for (let c = 0; c < gridSize; c++) {
-        // Skip finder areas
-        const inTL = r < 8 && c < 8;
-        const inTR = r < 8 && c >= gridSize - 8;
-        const inBL = r >= gridSize - 8 && c < 8;
-        const inTiming = r === 6 || c === 6;
+    let publicTargetUrl = `${getPublicMateriBaseUrl()}#${babKey}`;
+    if (isVideoTarget && VIDEO_MATERI[babKey] && VIDEO_MATERI[babKey].watchUrl) {
+      publicTargetUrl = VIDEO_MATERI[babKey].watchUrl;
+    }
 
-        if (!inTL && !inTR && !inBL && !inTiming) {
-          seed = (seed * 9301 + 49297) % 233280;
-          if (seed / 233280 > 0.48) {
-            ctx.fillRect(offset + c * cellSize, offset + r * cellSize, cellSize, cellSize);
-          }
-        }
-      }
+    if (urlInput) {
+      urlInput.value = publicTargetUrl;
     }
   }
 
-  generateNativeQR(urlInput ? urlInput.value : 'https://ekonomika.sma');
+  // Ekspos fungsi sinkronisasi agar bisa dipanggil oleh ScrollSpy, sidebar, dan tab video
+  window.syncActiveQrChapter = function (chapterOrTargetKey) {
+    updateQrDisplay(chapterOrTargetKey);
+  };
 
-  if (urlInput) {
-    urlInput.addEventListener('input', () => {
-      generateNativeQR(urlInput.value || 'https://ekonomika.sma');
+  // Sinkronisasi awal berdasarkan hash URL (#bab-1..#bab-6) jika ada
+  const initialHash = window.location.hash.replace('#', '').toLowerCase();
+  const initialTarget = QR_CHAPTER_ASSETS[initialHash] ? initialHash : 'bab-1';
+  updateQrDisplay(initialTarget);
+
+  if (targetSelect) {
+    targetSelect.addEventListener('change', () => {
+      updateQrDisplay(targetSelect.value);
     });
   }
 
-  // Unduh QR Code sebagai PNG
   if (btnDownload) {
     btnDownload.addEventListener('click', () => {
-      const link = document.createElement('a');
-      link.download = 'QR-Modul-EKONOMIKA.png';
-      link.href = canvas.toDataURL('image/png');
-      link.click();
+      if (isFallbackActive || !currentAsset) {
+        if (typeof showToast === 'function') {
+          showToast('Gambar QR bab ini belum tersedia untuk diunduh.');
+        }
+        return;
+      }
+      downloadQrImageAsset(currentAsset.imagePath, currentAsset.downloadName);
+      if (typeof showToast === 'function') {
+        showToast(`Mengunduh ${currentAsset.downloadName}...`);
+      }
     });
   }
 
-  // Simulasi Pemindai / Scanner Cepat
+  if (btnCopyUrl && urlInput) {
+    btnCopyUrl.addEventListener('click', () => {
+      const textToCopy = urlInput.value;
+      if (!textToCopy) return;
+
+      const onCopySuccess = () => {
+        const originalText = btnCopyUrl.textContent;
+        btnCopyUrl.textContent = '✓ Disalin!';
+        if (typeof showToast === 'function') {
+          showToast('Tautan publik bab aktif berhasil disalin!');
+        }
+        setTimeout(() => {
+          btnCopyUrl.textContent = originalText;
+        }, 1800);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textToCopy).then(onCopySuccess).catch(() => {
+          urlInput.select();
+          document.execCommand('copy');
+          onCopySuccess();
+        });
+      } else {
+        urlInput.select();
+        document.execCommand('copy');
+        onCopySuccess();
+      }
+    });
+  }
+
+  // Simulasi Pemindai / Scanner Cepat + Sinkronisasi QR
   function processScanTarget(targetVal) {
     if (!targetVal) return;
     const cleanId = targetVal.toLowerCase().replace('#', '').trim();
     const targetElement = document.getElementById(cleanId);
 
-    if (targetElement) {
+    if (targetElement && QR_CHAPTER_ASSETS[cleanId]) {
+      updateQrDisplay(cleanId);
       scanFeedback.className = 'budget-alert safe';
-      scanFeedback.innerHTML = `✅ <strong>Berhasil Terpindai:</strong> Melompat ke bab <strong>${cleanId.toUpperCase()}</strong>...`;
+      scanFeedback.innerHTML = `✅ <strong>Berhasil Terpindai:</strong> QR diperbarui & melompat ke <strong>${cleanId.toUpperCase()}</strong>...`;
       setTimeout(() => {
         targetElement.scrollIntoView({ behavior: 'smooth' });
-      }, 400);
+      }, 350);
     } else {
       scanFeedback.className = 'budget-alert warn';
       scanFeedback.innerHTML = `⚠️ Kode/Bab tidak ditemukan. Coba ketik <code>bab-1</code> s.d. <code>bab-6</code>.`;
@@ -1109,6 +1251,12 @@ function initNativeQrModule() {
   if (btnProcessScan && quickInput) {
     btnProcessScan.addEventListener('click', () => {
       processScanTarget(quickInput.value);
+    });
+    quickInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        processScanTarget(quickInput.value);
+      }
     });
   }
 

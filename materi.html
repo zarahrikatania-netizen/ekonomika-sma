@@ -90,30 +90,70 @@
       </div>
     </section>
 
-    <!-- ================= FITUR LINTAS BAB 2: QR CODE GANDA (GENERATOR & SCANNER) ================= -->
+    <!-- ================= FITUR LINTAS BAB 2: QR CODE GANDA (GAMBAR QR PER BAB & PEMINDAI CEPAT) ================= -->
     <section class="qr-card-widget" id="modul-qr">
       <div class="qr-grid-box">
         <div class="qr-canvas-holder">
-          <canvas id="qr-code-canvas" width="180" height="180"></canvas>
-          <span style="font-size:0.75rem; color:var(--text-muted); margin-top:0.5rem; text-align:center;">
-            Pindai via Kamera Smartphone Teman
+          <div class="qr-image-frame" id="qr-image-frame">
+            <img id="qr-code-img" class="qr-code-img" src="IMG-QR/Bab 1.png"
+              alt="QR Code Bab 1: Masalah Ekonomi, Kelangkaan & Biaya Peluang" />
+            <div id="qr-img-fallback" class="qr-img-fallback" style="display: none;">
+              <span style="font-size: 2rem;">📱</span>
+              <strong>Gambar QR Belum Tersedia</strong>
+              <small id="qr-fallback-msg">File gambar QR untuk bab ini belum ditemukan.</small>
+            </div>
+          </div>
+
+          <div id="qr-active-label" class="qr-active-label">
+            Bab 1: Masalah Ekonomi, Kelangkaan & Biaya Peluang
+          </div>
+          <span style="font-size:0.75rem; color:var(--text-muted); margin-top:0.25rem; text-align:center;">
+            Pindai via Kamera Smartphone
           </span>
-          <button id="btn-download-qr" class="btn btn-outline btn-sm" style="margin-top:0.75rem; width:100%;">
-            ⬇ Unduh QR Code (PNG)
-          </button>
+
+          <div class="qr-holder-actions">
+            <button type="button" id="btn-download-qr" class="btn btn-outline btn-sm" style="width:100%;">
+              ⬇ Unduh QR Code (PNG)
+            </button>
+          </div>
         </div>
 
         <div>
           <span class="section-badge">Akses Cepat & Kolaborasi</span>
           <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">QR Code Ganda (Bagikan & Pindai Cepat)</h3>
           <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">
-            Gunakan QR Code generator native untuk berbagi tautan materi ke perangkat teman sekelas, atau gunakan
-            pemindai instan tanpa dependensi kamera eksternal.
+            Pindai gambar QR Code per bab menggunakan kamera HP merek apa pun untuk membuka tautan materi di perangkat
+            lain, atau gunakan pemindai cepat di bawah untuk melompat ke bab.
           </p>
 
-          <div class="form-group">
-            <label class="form-label">Tautan Materi yang Dibagikan:</label>
-            <input type="text" id="qr-share-url" class="form-control" style="font-size:0.85rem;" readonly>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="qr-target-select">Pilih Bab / Target QR Code:</label>
+              <select id="qr-target-select" class="form-control" style="font-size:0.85rem;">
+                <option value="bab-1" selected>Bab 1: Kelangkaan & Biaya Peluang</option>
+                <option value="bab-2">Bab 2: Pelaku & Circular Flow</option>
+                <option value="bab-3">Bab 3: Permintaan & Keseimbangan Pasar</option>
+                <option value="bab-4">Bab 4: Pendapatan Nasional & Hilirisasi</option>
+                <option value="bab-5">Bab 5: Perekonomian Terbuka 4 Sektor</option>
+                <option value="bab-6">Bab 6: Kebijakan Moneter & Fiskal</option>
+                <option value="video-bab-1">Video Bab 1: Biaya Peluang</option>
+                <option value="video-bab-2">Video Bab 2: Circular Flow</option>
+                <option value="video-bab-3">Video Bab 3: Keseimbangan Pasar</option>
+                <option value="video-bab-4">Video Bab 4: Pendapatan Nasional</option>
+                <option value="video-bab-5">Video Bab 5: Pasar 4 Sektor</option>
+                <option value="video-bab-6">Video Bab 6: Kebijakan Fiskal & Moneter</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="qr-share-url">Tautan Publik Tujuan QR (HTTPS):</label>
+              <div class="qr-url-input-group">
+                <input type="text" id="qr-share-url" class="form-control" style="font-size:0.85rem;" readonly>
+                <button type="button" id="btn-copy-qr-url" class="btn btn-primary btn-sm"
+                  title="Salin tautan bab aktif">
+                  📋 Salin
+                </button>
+              </div>
+            </div>
           </div>
 
           <div style="margin-top:1.25rem; padding-top:1rem; border-top:1px dashed var(--border-color);">
@@ -202,7 +242,7 @@
             🎬 Pemutar Video Edukasi
           </a>
           <a href="#modul-qr" class="btn btn-outline btn-sm sidebar-addon-btn">
-            📱 Generator & Scanner QR
+            📱 QR Code Ganda
           </a>
           <a href="kuis.html" class="btn btn-secondary btn-sm sidebar-addon-btn">
             🎯 Uji Pemahaman Kuis
